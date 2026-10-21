@@ -30,18 +30,22 @@ After committing and pushing the prepared files, open the [Claude developer port
 
 Leave the branch field empty to follow the default branch, or select your release branch/tag. Validate the selected commit, review the imported listing, complete the account-specific data-handling and contact fields, and submit. The portal requires a supported paid plan and a connected GitHub account with push access; publication requires a public repository. Follow [Anthropic's submission guide](https://claude.com/docs/plugins/submit).
 
+Enter the plugin path for every submission. A validation run against the repository root reads `.claude-plugin/marketplace.json`, reports findings under `plugins[0]` and `plugins[1]`, and the portal refuses **Submit for review** with **Pick one plugin first**, because the directory accepts one plugin folder per submission ([pre-submission checklist](https://claude.com/docs/plugins/pre-submission-checklist#repository-and-folder-layout)). The root marketplace stays for `/plugin marketplace add` installs and is not itself submitted.
+
 The plugin-local READMEs supply listing descriptions, and the manifests supply names, icons, publisher details, documentation links, and support links. The directory reads `icon` from the plugin manifest; do not add it to the marketplace entry. See the [manifest reference](https://code.claude.com/docs/en/plugins/manifest-reference#directory-listing-fields).
 
 ### Directory validation warnings
 
 The directory report supplied on 2026-10-22 flagged the redundant image embeds in both plugin READMEs as `UNREAD_ASSET_REFERENCED`. The READMEs no longer embed the local PNGs; the manifests still reference them for listing icons. Neither plugin runs an image through a shell or interpreter.
 
-| Report code | Handling in this repository |
-|-------------|-----------------------------|
-| `UNREAD_ASSET_REFERENCED` | Removed the two README image embeds that triggered the review hold. Revalidate the updated commit in the directory to confirm its result. |
-| `UNKNOWN_KEY` / `UNKNOWN_KEY_CROSS_TOOL` | Keep `documentationUrl`, `supportUrl`, and `icon`: the directory reads these listing fields, although Claude Code ignores them at load time. |
-| `ARCHIVE_SYMLINK_SKIPPED` | The reported links are repository adapters outside both Claude plugin roots. Claude loads regular files from the canonical folders; OpenAI upload ZIPs contain real copies of the skills. Preserve the links used by other local installation paths. |
-| `ASSETS_PASSED_UNREAD` | Informational: the PNGs are listing assets, not executable components. Keep the images for the directory and skill UI. |
+| Report code | Result | Handling in this repository |
+|-------------|--------|-----------------------------|
+| `UNREAD_ASSET_REFERENCED` | Policy hold | Removed the two README image embeds that triggered the review hold. Revalidate the updated commit in the directory to confirm its result. |
+| `UNKNOWN_KEY` / `UNKNOWN_KEY_CROSS_TOOL` | Note | Keep `documentationUrl`, `supportUrl`, and `icon`: the [manifest reference](https://code.claude.com/docs/en/plugins/manifest-reference#directory-listing-fields) documents them as directory listing fields that Claude Code ignores at load time. Removing them would drop the listing's icon and links. |
+| `ARCHIVE_SYMLINK_SKIPPED` | Warning | The reported links are repository adapters outside both Claude plugin roots, and neither `plugin.json` points at them. The checklist blocks a symbolic link only where the plugin loads it. Claude loads regular files from the canonical folders; OpenAI upload ZIPs contain real copies of the skills. Preserve the links used by other local installation paths. |
+| `ASSETS_PASSED_UNREAD` | Note | The PNGs are listing assets, not executable components. Keep the images for the directory and skill UI. |
+
+Only findings marked **Blocking** stop a submission. The 2026-10-22 report contained none, so the per-plugin submissions above can proceed against commit `a06ced7` or later.
 
 These notes explain this report; they do not replace review of new findings or establish directory approval.
 

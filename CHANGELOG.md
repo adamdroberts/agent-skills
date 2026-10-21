@@ -10,6 +10,11 @@ Append-only history of this repository. Entries are grouped by date.
 - Preserved supported directory listing fields and repository adapter symlinks, and documented why their informational warnings do not require removal. Corrected the local validation commands to match the installed Claude Code CLI.
 - Synchronized the publishing guide and LLM bundle with the Claude listing correction. Hosted directory validation and approval remain separate publisher steps.
 
+### Changed — directory submission guidance
+
+- Rechecked both Claude manifests against the current manifest reference and pre-submission checklist: `icon`, `documentationUrl`, and `supportUrl` are documented listing fields, the adapter symlinks sit outside both plugin folders, and `claude plugin validate --strict` passes for both plugins. No manifest change was needed.
+- Documented in [docs/publishing.md](docs/publishing.md) that validating the repository root reports `plugins[0]`/`plugins[1]` findings and that the portal refuses a root submission with **Pick one plugin first**; each plugin folder is submitted on its own. Added the official result level for each report code.
+
 ## 2026-10-21
 
 ### Added — marketplace listing metadata and icons
