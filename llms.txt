@@ -4,6 +4,8 @@ A small collection of [Agent Skills](https://github.com/anthropics/skills) shipp
 
 Marketplace name: `adamdroberts-skills`. Claude Code install: `/plugin marketplace add adamdroberts/agent-skills`. Codex marketplace install: `codex plugin marketplace add adamdroberts/agent-skills`.
 
+Google Antigravity and Meta Muse Code use the existing `.agents/skills/` project adapters. For Muse Code, check discovery with `muse skills list --source project --trust-workspace`. Personal install locations and commands are in [docs/install.md](docs/install.md).
+
 ## Skills
 
 - [deep-documentation/SKILL.md](deep-documentation/SKILL.md) — produce and maintain serious repository documentation: README, browsable docs, API/reference pages, llms.txt, llms-full.txt, changelog, and repo-local agent skills. Use for documentation refreshes, LLM-friendly docs, or doc sync after code changes.
@@ -13,9 +15,10 @@ Marketplace name: `adamdroberts-skills`. Claude Code install: `/plugin marketpla
 
 - [README.md](README.md) — project overview, skill catalog, install snippets.
 - [docs/README.md](docs/README.md) — documentation index.
-- [docs/install.md](docs/install.md) — install paths for Claude Code (marketplace and project skills), Codex plugin marketplace, Codex repository skills, Gemini CLI, and direct clone.
+- [docs/install.md](docs/install.md) — install paths for Claude Code (marketplace and project skills), Codex plugin marketplace, shared project skills for Codex / Antigravity / Muse Code, personal installs, Gemini CLI, and direct clone.
 - [docs/architecture.md](docs/architecture.md) — repo layout, canonical-folder + adapter pattern, Mermaid diagram of the distribution paths.
 - [docs/contributing.md](docs/contributing.md) — step-by-step guide to adding a new skill across all distribution channels.
+- [docs/publishing.md](docs/publishing.md) — Claude and OpenAI directory submission paths, metadata, icons, versioning, and upload archives.
 - [CHANGELOG.md](CHANGELOG.md) — append-only history.
 
 ## Manifests and adapters
@@ -23,10 +26,13 @@ Marketplace name: `adamdroberts-skills`. Claude Code install: `/plugin marketpla
 - [.claude-plugin/marketplace.json](.claude-plugin/marketplace.json) — Claude Code marketplace catalog.
 - [deep-documentation/.claude-plugin/plugin.json](deep-documentation/.claude-plugin/plugin.json), [truthful-coder/.claude-plugin/plugin.json](truthful-coder/.claude-plugin/plugin.json) — per-plugin manifests.
 - [.agents/plugins/marketplace.json](.agents/plugins/marketplace.json), [plugins/deep-documentation/.codex-plugin/plugin.json](plugins/deep-documentation/.codex-plugin/plugin.json), [plugins/truthful-coder/.codex-plugin/plugin.json](plugins/truthful-coder/.codex-plugin/plugin.json) — Codex marketplace catalog and per-plugin manifests.
-- [.claude/skills/](.claude/skills/), [.agents/skills/](.agents/skills/) — symlink adapters for Claude Code project skills and Codex repository skills.
+- [.claude/skills/](.claude/skills/), [.agents/skills/](.agents/skills/) — symlink adapters for Claude Code project skills and shared Codex / Antigravity / Muse Code repository skills.
 - [.gemini/agents/](.gemini/agents/) — markdown wrapper adapters for Gemini CLI.
 - [.claude/README.md](.claude/README.md) — Claude Code-specific notes.
 - [.codex/config.example.toml](.codex/config.example.toml), [.gemini/settings.example.json](.gemini/settings.example.json) — example per-agent configs.
+- [deep-documentation/README.md](deep-documentation/README.md), [truthful-coder/README.md](truthful-coder/README.md) — plugin listing descriptions and usage.
+- [deep-documentation/agents/openai.yaml](deep-documentation/agents/openai.yaml), [truthful-coder/agents/openai.yaml](truthful-coder/agents/openai.yaml) — skill UI metadata and canonical icon references.
+- [scripts/package_plugins.py](scripts/package_plugins.py) — builds self-contained Claude and OpenAI ZIPs under ignored `dist/`.
 
 ## Full bundle
 

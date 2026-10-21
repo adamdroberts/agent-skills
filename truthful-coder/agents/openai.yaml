@@ -1,0 +1,7 @@
+interface:
+  display_name: "Truthful Coder"
+  short_description: "Announce edits and disclose every actual change"
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.png"
+  brand_color: "#0F766E"
+  default_prompt: "Use $truthful-coder while making this change: announce the edits, track the results, and disclose every delta."

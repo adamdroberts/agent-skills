@@ -1,0 +1,7 @@
+interface:
+  display_name: "Deep Documentation"
+  short_description: "Maintain repository docs and LLM-friendly indexes"
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.png"
+  brand_color: "#2563EB"
+  default_prompt: "Use $deep-documentation to refresh this repository's documentation and LLM indexes from its source."

@@ -1,11 +1,18 @@
 {
   "name": "deep-documentation",
-  "description": "Create, expand, reorganize, and maintain deep repository documentation across READMEs, browsable docs, API/reference pages, llms.txt, llms-full.txt, changelogs, and repo-local agent skills.",
-  "homepage": "https://github.com/adamdroberts/agent-skills",
+  "displayName": "Deep Documentation",
+  "version": "0.1.1",
+  "description": "Create and maintain repository documentation, API references, changelogs, and LLM-friendly indexes grounded in the project source.",
+  "homepage": "https://github.com/adamdroberts/agent-skills/tree/main/deep-documentation",
   "repository": "https://github.com/adamdroberts/agent-skills",
   "license": "MIT",
   "author": {
-    "name": "Adam Roberts"
+    "name": "Adam Roberts",
+    "url": "https://github.com/adamdroberts"
   },
+  "keywords": ["documentation", "readme", "api-reference", "changelog", "llms.txt"],
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://github.com/adamdroberts/agent-skills/blob/main/deep-documentation/README.md",
+  "supportUrl": "https://github.com/adamdroberts/agent-skills/issues",
   "skills": ["./"]
 }

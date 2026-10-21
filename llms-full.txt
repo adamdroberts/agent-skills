@@ -10,9 +10,12 @@ Concatenated copy of the canonical project documentation and skill content for L
 4. docs/install.md
 5. docs/architecture.md
 6. docs/contributing.md
-7. .claude/README.md
-8. deep-documentation/SKILL.md
-9. truthful-coder/SKILL.md
+7. docs/publishing.md
+8. .claude/README.md
+9. deep-documentation/README.md
+10. truthful-coder/README.md
+11. deep-documentation/SKILL.md
+12. truthful-coder/SKILL.md
 
 ---
 
@@ -20,14 +23,14 @@ Concatenated copy of the canonical project documentation and skill content for L
 
 # agent-skills
 
-A small collection of [Agent Skills](https://github.com/anthropics/skills) shipped through Claude Code, Codex, and Gemini CLI from one canonical source. Each skill lives in its own root folder with `SKILL.md` as the source of truth; per-agent adapters point back at it so there is no drift across runtimes.
+A small collection of [Agent Skills](https://github.com/anthropics/skills) shipped through Claude Code, Codex, Gemini CLI, Google Antigravity, and Meta Muse Code from one canonical source. Each skill lives in its own root folder with `SKILL.md` as the source of truth; per-agent adapters point back at it so there is no drift across runtimes.
 
 ## Skills
 
-| Skill | Path | Summary |
-|-------|------|---------|
-| **deep-documentation** | [deep-documentation/SKILL.md](deep-documentation/SKILL.md) | Create, expand, reorganize, and maintain repository documentation with deep coverage: READMEs, browsable docs, API/reference pages, `llms.txt` / `llms-full.txt`, changelogs, and repo-local agent skills. Use when you want comprehensive docs, LLM-friendly indexes, documentation that stays in sync with code, or guidance for future models on how to use the project. |
-| **truthful-coder** | [truthful-coder/SKILL.md](truthful-coder/SKILL.md) | Strict change transparency while editing code, notebooks, configs, or running commands: announce intent, track what actually changed, and disclose every delta (including formatters, lockfiles, and incidental edits). Use when you want no "hidden" repo or environment changes. |
+| Icon | Skill | Path | Summary |
+|------|-------|------|---------|
+| <img src="deep-documentation/assets/icon.png" width="48" height="48" alt="Open book"> | **deep-documentation** | [deep-documentation/SKILL.md](deep-documentation/SKILL.md) | Create, expand, reorganize, and maintain repository documentation with deep coverage: READMEs, browsable docs, API/reference pages, `llms.txt` / `llms-full.txt`, changelogs, and repo-local agent skills. Use when you want comprehensive docs, LLM-friendly indexes, documentation that stays in sync with code, or guidance for future models on how to use the project. |
+| <img src="truthful-coder/assets/icon.png" width="48" height="48" alt="Code brackets and check mark"> | **truthful-coder** | [truthful-coder/SKILL.md](truthful-coder/SKILL.md) | Strict change transparency while editing code, notebooks, configs, or running commands: announce intent, track what actually changed, and disclose every delta (including formatters, lockfiles, and incidental edits). Use when you want no "hidden" repo or environment changes. |
 
 ## Install
 
@@ -39,7 +42,7 @@ The recommended path for Claude Code is the plugin marketplace:
 /plugin install truthful-coder@adamdroberts-skills
 ```
 
-The marketplace name is `adamdroberts-skills` (the literal `agent-skills` is reserved by Anthropic). Updates ride on git commits — re-run `/plugin marketplace update adamdroberts-skills` to pull the latest.
+The marketplace name is `adamdroberts-skills` (the literal `agent-skills` is reserved by Anthropic). Refresh the catalog with `/plugin marketplace update adamdroberts-skills`, then run `/plugin update <name>@adamdroberts-skills` for each installed plugin. Releases use explicit manifest versions, currently `0.1.1`.
 
 Codex can also add this repository as a plugin marketplace:
 
@@ -47,7 +50,19 @@ Codex can also add this repository as a plugin marketplace:
 codex plugin marketplace add adamdroberts/agent-skills
 ```
 
-Then use the Codex TUI Plugins panel to install `deep-documentation` or `truthful-coder`. For Gemini CLI, project-scoped installs, and direct use without an agent runtime, see **[docs/install.md](docs/install.md)**.
+Then use the Codex TUI Plugins panel to install `deep-documentation` or `truthful-coder`.
+
+For **Antigravity** and **Muse Code**, clone this repository and open the checkout as your workspace. Both use the existing [`.agents/skills/`](.agents/skills/) adapters. In Muse Code, verify discovery from the checkout with:
+
+```bash
+muse skills list --source project --trust-workspace
+```
+
+For installs into another project, personal installs, Antigravity verification, Gemini CLI, and direct use without an agent runtime, see **[docs/install.md](docs/install.md)**.
+
+## Publish
+
+Both skills include Claude directory metadata, Codex plugin listings, skill UI metadata, and PNG icons. Build upload archives with `python3 scripts/package_plugins.py`. The [publishing guide](docs/publishing.md) explains the separate Claude GitHub submissions and OpenAI ZIP uploads for its shared ChatGPT/Codex directory. Preparing these files does not publish a listing.
 
 ## Agent support
 
@@ -57,6 +72,8 @@ Then use the Codex TUI Plugins panel to install `deep-documentation` or `truthfu
 | Claude Code (project) | [.claude/skills/](.claude/skills/) | Symlinks to the canonical root skill folders. Loaded via `--add-dir` or copied into another project's `.claude/skills/`. |
 | Codex (plugin marketplace) | [.agents/plugins/marketplace.json](.agents/plugins/marketplace.json) + [plugins/](plugins/) | Codex-native plugin metadata; each plugin exposes a `skills/` symlink back to the canonical root folder. |
 | Codex (repository skills) | [.agents/skills/](.agents/skills/) | Symlinks to the canonical root skill folders. Codex discovers repository skills from `.agents/skills` and follows symlinks. |
+| Google Antigravity | [.agents/skills/](.agents/skills/) | Shared workspace skills for the app, CLI, and IDE. See the install guide for global locations and the legacy `.agent/skills/` path. |
+| Meta Muse Code | [.agents/skills/](.agents/skills/) | Shared project skills; the workspace must be trusted. Supports `muse skills` validation, discovery, and personal installs. |
 | Gemini CLI | [.gemini/agents/](.gemini/agents/) | Markdown wrappers (not symlinks) because Gemini does not natively load `SKILL.md`. The wrapper reads the canonical `SKILL.md` at runtime. |
 
 ## Documentation
@@ -64,13 +81,15 @@ Then use the Codex TUI Plugins panel to install `deep-documentation` or `truthfu
 - **[docs/](docs/)** — browsable documentation set.
   - [docs/install.md](docs/install.md) — every install path, per agent.
   - [docs/architecture.md](docs/architecture.md) — repo layout, the canonical-folder + adapter pattern, Mermaid diagram of how the distribution paths share one source.
-  - [docs/contributing.md](docs/contributing.md) — step-by-step guide for adding a new skill end-to-end (canonical folder, five adapters, plugin manifests, marketplace entries, validation).
+  - [docs/contributing.md](docs/contributing.md) — step-by-step guide for adding a new skill end-to-end (canonical folder, agent adapters, plugin manifests, marketplace entries, validation).
+  - [docs/publishing.md](docs/publishing.md) — metadata, icons, archive generation, and directory submission steps.
 - **[CHANGELOG.md](CHANGELOG.md)** — append-only history.
 - **[llms.txt](llms.txt)** and **[llms-full.txt](llms-full.txt)** — LLM-oriented index and bundled documentation set for ingestion.
 
 ## Status
 
-Stable. Two skills, five install paths across Claude Code, Codex, and Gemini CLI, with no breaking changes planned. New skills follow the contribution checklist in [docs/contributing.md](docs/contributing.md).
+Two skills across Claude Code, Codex, Gemini CLI, Google Antigravity, and Meta Muse Code. Antigravity and Muse Code reuse the existing shared skill adapters. New skills follow the contribution checklist in [docs/contributing.md](docs/contributing.md).
+
 ---
 
 # CHANGELOG.md
@@ -78,6 +97,26 @@ Stable. Two skills, five install paths across Claude Code, Codex, and Gemini CLI
 # Changelog
 
 Append-only history of this repository. Entries are grouped by date.
+
+## 2026-10-21
+
+### Added — marketplace listing metadata and icons
+
+- Added an original PNG icon, a directory listing README, and `agents/openai.yaml` UI metadata to each canonical skill folder. Skill instructions are unchanged.
+- Updated Claude plugin and marketplace display metadata, publisher links, discovery keywords, and plugin-local directory icon/documentation/support fields.
+- Updated Codex listings with public-submission-length subtitles, task descriptions and limitations, support links, and explicit composer/icon paths. Both marketplaces retain the existing plugin identifiers.
+- Set both platforms' plugin manifests to `0.1.1`; future Claude releases now require a version bump instead of relying on a new commit SHA.
+- Added `scripts/package_plugins.py` to generate self-contained Claude and OpenAI ZIPs using regular files, with build output ignored under `dist/`.
+- Added [docs/publishing.md](docs/publishing.md) with directory submission instructions and icon provenance; refreshed the install, architecture, contribution, and LLM documentation. No directory submissions have been made.
+
+## 2026-10-15
+
+### Added — Antigravity and Muse Code setup
+
+- Documented Google Antigravity and Meta Muse Code support through the existing `.agents/skills/` symlinks to the canonical skill folders. No new adapter format or skill-content changes are required.
+- Expanded [docs/install.md](docs/install.md) with shared project installs, copy fallbacks, Antigravity's app / IDE and CLI global locations, legacy path guidance, and Muse Code validation, discovery, trust, and personal-install commands.
+- Updated the README, documentation index, architecture diagram, contribution checklist, `llms.txt`, and `llms-full.txt` to cover both agents.
+- Verification: Muse Code 1.4.7 validated both skills without diagnostics and discovered both existing repository links. Project discovery and inspection passed with symlinks and copies in temporary workspaces; personal installation and discovery passed in a temporary configuration. Antigravity paths were checked against Google's current documentation; interactive Antigravity skill loading was not exercised.
 
 ## 2026-05-02
 
@@ -120,6 +159,7 @@ Append-only history of this repository. Entries are grouped by date.
 
 - Initial commit and project description in the README.
 - Added the canonical `truthful-coder` skill at [truthful-coder/SKILL.md](truthful-coder/SKILL.md): enforces strict change transparency for code, notebook, config, and command edits so every delta is disclosed.
+
 ---
 
 # docs/README.md
@@ -134,9 +174,10 @@ The canonical skill content lives in the root-level skill folders (`deep-documen
 
 | Page | Covers |
 |------|--------|
-| [install.md](docs/install.md) | All ways to install or load these skills: Claude Code plugin marketplace, Claude Code project skills, Codex plugin marketplace, Codex repository skills, Gemini CLI, and direct clone. |
+| [install.md](docs/install.md) | All ways to install or load these skills: Claude Code plugin marketplace, Claude Code project skills, Codex plugin marketplace, shared repository skills for Codex, Antigravity, and Muse Code, Gemini CLI, and direct clone. Includes personal installs and discovery checks. |
 | [architecture.md](docs/architecture.md) | Repo layout, the canonical-folder + adapter pattern, the symlink/wrapper strategy per agent, and a Mermaid diagram of how the distribution paths share one source of truth. |
 | [contributing.md](docs/contributing.md) | Step-by-step guide for adding a new skill: root folder, `SKILL.md` frontmatter, multi-agent wiring, plugin manifest, and marketplace entry. |
+| [publishing.md](docs/publishing.md) | Claude and OpenAI directory submissions, icon assets, listing metadata, and self-contained upload archives. |
 
 ## Top-level artifacts
 
@@ -153,12 +194,14 @@ The canonical skill content lives in the root-level skill folders (`deep-documen
 |------|------|
 | [../deep-documentation/SKILL.md](deep-documentation/SKILL.md) | Canonical content of the `deep-documentation` skill. |
 | [../truthful-coder/SKILL.md](truthful-coder/SKILL.md) | Canonical content of the `truthful-coder` skill. |
+| [../.agents/skills/](.agents/skills/) | Shared skill adapters for Codex, Google Antigravity, and Meta Muse Code. |
 | [../.claude-plugin/marketplace.json](.claude-plugin/marketplace.json) | Claude Code marketplace manifest (`adamdroberts-skills`). |
 | [../deep-documentation/.claude-plugin/plugin.json](deep-documentation/.claude-plugin/plugin.json) | Plugin manifest for `deep-documentation`. |
 | [../truthful-coder/.claude-plugin/plugin.json](truthful-coder/.claude-plugin/plugin.json) | Plugin manifest for `truthful-coder`. |
 | [../.agents/plugins/marketplace.json](.agents/plugins/marketplace.json) | Codex marketplace manifest (`adamdroberts-skills`). |
 | [../plugins/deep-documentation/.codex-plugin/plugin.json](plugins/deep-documentation/.codex-plugin/plugin.json) | Codex plugin manifest for `deep-documentation`. |
 | [../plugins/truthful-coder/.codex-plugin/plugin.json](plugins/truthful-coder/.codex-plugin/plugin.json) | Codex plugin manifest for `truthful-coder`. |
+
 ---
 
 # docs/install.md
@@ -181,6 +224,8 @@ To pull updates later:
 
 ```text
 /plugin marketplace update adamdroberts-skills
+/plugin update deep-documentation@adamdroberts-skills
+/plugin update truthful-coder@adamdroberts-skills
 ```
 
 The marketplace name is `adamdroberts-skills` (the literal `agent-skills` name is reserved by Anthropic for official use). The two plugins use the same names as the skills they ship.
@@ -192,7 +237,7 @@ Manifests:
 
 Each plugin manifest sets `"skills": ["./"]` so the `SKILL.md` at the plugin root is loaded directly. The `name` field in the SKILL.md frontmatter determines the invocation name.
 
-Versioning: neither manifest pins a `version`, so Claude Code uses the git commit SHA. Every commit on `main` is treated as a new version, and `/plugin marketplace update` will pick it up.
+Versioning: both plugin manifests now set `version` to `0.1.1`. Maintainers must increment the version when releasing changes; a new commit alone does not update a version-pinned installation. See [publishing.md](docs/publishing.md) for release packaging and directory submissions.
 
 ## Claude Code — project skills
 
@@ -269,6 +314,89 @@ path = "/path/to/agent-skills/.agents/skills/deep-documentation/SKILL.md"
 enabled = true
 ```
 
+## Shared project install — Codex, Antigravity, and Muse Code
+
+The existing [`.agents/skills/`](.agents/skills/) directory serves all three agents. When you open this checkout as your workspace, its symlinks resolve to the canonical root skill folders.
+
+To use the skills in another project, run these commands from that project's root, replacing `/path/to/agent-skills` with the absolute path to this checkout:
+
+```bash
+mkdir -p .agents/skills
+ln -s /path/to/agent-skills/deep-documentation .agents/skills/deep-documentation
+ln -s /path/to/agent-skills/truthful-coder .agents/skills/truthful-coder
+```
+
+Keep the source checkout at that path. If your filesystem or agent cannot follow symlinks, copy the canonical folders instead of creating links:
+
+```bash
+mkdir -p .agents/skills
+cp -R /path/to/agent-skills/deep-documentation .agents/skills/deep-documentation
+cp -R /path/to/agent-skills/truthful-coder .agents/skills/truthful-coder
+```
+
+Choose either links or copies, and use empty destination paths. Copying the adapter entries themselves can leave broken relative links. Copies need to be refreshed after updates; symlinks read the current checkout. On a Git checkout without symlink support, replace the link placeholder files with copies of the canonical folders.
+
+## Google Antigravity
+
+Antigravity's app, CLI, and IDE discover workspace skills at `.agents/skills/<name>/SKILL.md`. Open this checkout as the workspace, or use the shared project install above. The existing adapters provide both skills without additional manifests.
+
+For a personal install, copy the canonical folders into the location for your Antigravity surface:
+
+| Surface | Global skill directory |
+|---------|------------------------|
+| Antigravity app / IDE | `~/.gemini/config/skills/` |
+| Antigravity CLI (`agy`) | `~/.gemini/antigravity-cli/skills/` |
+
+App / IDE:
+
+```bash
+mkdir -p ~/.gemini/config/skills
+cp -R /path/to/agent-skills/deep-documentation ~/.gemini/config/skills/deep-documentation
+cp -R /path/to/agent-skills/truthful-coder ~/.gemini/config/skills/truthful-coder
+```
+
+CLI:
+
+```bash
+mkdir -p ~/.gemini/antigravity-cli/skills
+cp -R /path/to/agent-skills/deep-documentation ~/.gemini/antigravity-cli/skills/deep-documentation
+cp -R /path/to/agent-skills/truthful-coder ~/.gemini/antigravity-cli/skills/truthful-coder
+```
+
+Use empty destinations, as with the shared project install. Start a new conversation and invoke `/deep-documentation` or `/truthful-coder`. In the IDE, inspect the active skills in the agent side panel's **Customizations** menu.
+
+For older setups using `.agent/skills/`, use that directory in the shared project commands instead. Antigravity retains compatibility with that spelling; current installs should use `.agents/skills/`. The IDE also supports the legacy global path `~/.gemini/antigravity/skills/`. Install each skill in one location per scope to avoid duplicate entries.
+
+Locations and invocation follow [Google's Agent skills documentation](https://antigravity.google/docs/skills), checked on 2026-10-15.
+
+## Meta Muse Code
+
+Muse Code uses `.agents/skills/<name>/SKILL.md` for project skills. From this checkout, check that both skills are visible:
+
+```bash
+muse skills list --source project --trust-workspace
+muse skills inspect deep-documentation --source project --trust-workspace
+muse skills inspect truthful-coder --source project --trust-workspace
+```
+
+The list should include `deep-documentation` and `truthful-coder` with paths under `.agents/skills/`. The `--trust-workspace` flag trusts the current workspace for that command only. An untrusted workspace skips project skills; in an interactive session, accept Muse's workspace trust prompt to load them. For another project, use the shared project install above.
+
+To install personal copies for all projects:
+
+```bash
+muse skills validate /path/to/agent-skills/deep-documentation
+muse skills validate /path/to/agent-skills/truthful-coder
+muse skills install /path/to/agent-skills/deep-documentation --scope user
+muse skills install /path/to/agent-skills/truthful-coder --scope user
+muse skills list --source user
+```
+
+Muse installs personal skills under `$XDG_CONFIG_HOME/muse/skills/` when `XDG_CONFIG_HOME` is set, otherwise `~/.config/muse/skills/`. It also discovers personal skills from `~/.agents/skills/`. Use the canonical root folders as install sources.
+
+In an interactive session, `/skills` opens the skill list, `/skills reload` rescans after changes, and `/deep-documentation` or `/truthful-coder` invokes a skill. `/skills diagnostics` helps diagnose missing skills.
+
+The commands above were checked with Muse Code 1.4.7. See [Muse Code's Skills documentation](https://meta-models.github.io/muse-code-sdk/next/guides/extend/skills/) for discovery, trust, and activation details.
+
 ## Gemini CLI
 
 Gemini CLI does not natively load `SKILL.md` files. The repo ships compatibility wrappers in [`.gemini/agents/`](.gemini/agents/): each `<name>.md` file is a Gemini agent that, when invoked, locates and reads the matching canonical `SKILL.md` and follows it.
@@ -301,8 +429,13 @@ git clone https://github.com/adamdroberts/agent-skills.git
 | Claude Code, one project only | Project skills via `--add-dir` or symlink |
 | Codex, multi-machine | Codex plugin marketplace |
 | Codex, one checkout only | `.agents/skills/` (already wired) |
+| Google Antigravity, one workspace | `.agents/skills/` (already wired) |
+| Google Antigravity, all workspaces | Copy into the global skill directory for the app / IDE or CLI |
+| Meta Muse Code, one project | `.agents/skills/` in a trusted workspace (already wired) |
+| Meta Muse Code, all projects | `muse skills install <canonical-folder> --scope user` |
 | Gemini CLI | `.gemini/agents/` wrappers |
 | Anything else | Read `<skill>/SKILL.md` directly |
+
 ---
 
 # docs/architecture.md
@@ -325,14 +458,21 @@ agent-skills/
 │   ├── README.md                       this index
 │   ├── install.md                      per-agent install guide
 │   ├── architecture.md                 (this page)
-│   └── contributing.md                 how to add a new skill
+│   ├── contributing.md                 how to add a new skill
+│   └── publishing.md                   directory submissions + icon provenance
 │
 ├── deep-documentation/                 ← canonical skill folder
 │   ├── SKILL.md                        ← source of truth
+│   ├── README.md                       directory listing and usage
+│   ├── agents/openai.yaml              skill UI metadata
+│   ├── assets/icon.png                 shared marketplace icon
 │   └── .claude-plugin/plugin.json      Claude Code plugin manifest
 │
 ├── truthful-coder/                     ← canonical skill folder
 │   ├── SKILL.md                        ← source of truth
+│   ├── README.md                       directory listing and usage
+│   ├── agents/openai.yaml              skill UI metadata
+│   ├── assets/icon.png                 shared marketplace icon
 │   └── .claude-plugin/plugin.json      Claude Code plugin manifest
 │
 ├── .claude-plugin/
@@ -347,7 +487,7 @@ agent-skills/
 ├── .agents/
 │   ├── plugins/
 │   │   └── marketplace.json            Codex plugin marketplace catalog
-│   └── skills/                         Codex repository adapters (symlinks)
+│   └── skills/                         shared Codex / Antigravity / Muse Code adapters
 │       ├── deep-documentation -> ../../deep-documentation
 │       └── truthful-coder    -> ../../truthful-coder
 │
@@ -358,6 +498,9 @@ agent-skills/
 │   └── truthful-coder/
 │       ├── .codex-plugin/plugin.json
 │       └── skills/truthful-coder -> ../../../truthful-coder
+│
+├── scripts/package_plugins.py          builds regular-file upload ZIPs
+├── dist/                               generated ZIPs (gitignored)
 │
 ├── .gemini/
 │   ├── agents/                         Gemini wrappers (NOT symlinks)
@@ -371,7 +514,7 @@ agent-skills/
 
 ## How distribution works
 
-Each supported agent looks up skills in a different location, so the repo provides one **adapter** per agent that points back at the canonical root folder.
+The repo provides **adapters** that point back at the canonical root folders. Codex, Google Antigravity, and Meta Muse Code share `.agents/skills/`; Claude Code and the Gemini CLI wrappers use their own locations.
 
 ```mermaid
 flowchart LR
@@ -389,8 +532,11 @@ flowchart LR
         PLG["&lt;name&gt;/.claude-plugin/<br/>plugin.json<br/>skills: ['./']"]
     end
 
-    subgraph Codex["Codex"]
-        CDXR[".agents/skills/&lt;name&gt;<br/>(repo symlink)"]
+    subgraph Shared["Codex / Antigravity / Muse Code"]
+        CDXR[".agents/skills/&lt;name&gt;<br/>(shared repo symlink)"]
+    end
+
+    subgraph Codex["Codex marketplace"]
         CDXM[".agents/plugins/<br/>marketplace.json"]
         CDXP["plugins/&lt;name&gt;/.codex-plugin/<br/>plugin.json<br/>skills: './skills/'"]
     end
@@ -421,9 +567,11 @@ flowchart LR
 | Claude Code (marketplace) | Plugin manifests | The marketplace catalog references each canonical folder as a plugin source. Each plugin's `plugin.json` sets `"skills": ["./"]` so the SKILL.md at the plugin root is loaded directly, with the skill name coming from the SKILL.md frontmatter. |
 | Codex (plugin marketplace) | Codex plugin manifests | Codex reads `.agents/plugins/marketplace.json` and per-plugin `.codex-plugin/plugin.json` manifests. Its `skills` field is a string path, so each Codex plugin root exposes `./skills/` as a symlink back to the canonical folder. |
 | Codex (repository skills) | Symlink | Codex discovers skills under `.agents/skills/` and follows symlinks. |
+| Google Antigravity | Shared symlink | The app, CLI, and IDE use `.agents/skills/` for workspace skills. The existing canonical-folder links provide this layout; copies can be used where symlinks are unavailable. |
+| Meta Muse Code | Shared symlink | Muse Code discovers `.agents/skills/` in trusted workspaces. Local discovery was verified with Muse Code 1.4.7. Personal installs can copy the canonical folder with `muse skills install`. |
 | Gemini CLI | Markdown wrapper | Gemini does not natively load `SKILL.md` files, so the wrapper is a Gemini agent that locates and reads the canonical `SKILL.md` at runtime and treats it as authoritative. |
 
-The wrapper-vs-symlink split is forced by the agents themselves, not a stylistic choice: an environment that ignores symlinks would break Claude Code project skills and Codex repository skills equally, and Gemini's agent format requires a markdown file with its own frontmatter.
+The Gemini wrappers have their own agent frontmatter and read the canonical skill at runtime. The shared and Claude Code project adapters resolve directly to the root folders. Environments without symlink support need copies of those folders; see [the install guide](docs/install.md) for current Antigravity and Muse Code locations and verification commands.
 
 ## Plugin marketplace internals
 
@@ -440,13 +588,18 @@ Codex plugin metadata is separate because Codex uses a different manifest shape.
 
 ## Versioning
 
-No `version` field is set in the Claude Code `marketplace.json` or per-plugin `.claude-plugin/plugin.json` files. Per the Claude Code marketplace docs, this means Claude Code uses the **git commit SHA** as the version, so every commit on `main` is a new version and `/plugin marketplace update` will pull it. Pin a Claude Code `version` string only when you want to control update timing explicitly.
+Both Claude and Codex plugin manifests use version `0.1.1`. Increment both manifests for a skill when releasing changed skill content, metadata, or assets. The Claude marketplace catalog omits duplicate version fields so the per-plugin manifest remains authoritative. Earlier Claude releases omitted versions and used the git commit SHA; versioned releases require an explicit bump for users to receive updates.
 
-Codex plugin manifests include a conventional `version` field because Codex plugin metadata is rendered as a plugin card in the TUI. Update those versions when the Codex plugin packaging changes in a user-visible way.
+## Directory upload packages
+
+Claude directory submissions point directly at the canonical skill folders, which contain regular files and their own README, manifest, and icon. Codex plugin and skill UI metadata reference the same canonical PNG image. The repository's existing Codex adapters continue to use symlinks during development.
+
+`scripts/package_plugins.py` builds one Claude ZIP and one OpenAI ZIP per skill into ignored `dist/`. It reads the canonical files directly, embeds the repository license, and writes regular ZIP entries with stable timestamps and permissions. OpenAI archives put the skill under `skills/<name>/` and the Codex manifest at `.codex-plugin/plugin.json`; no symlink or external checkout is needed after extraction. See [publishing.md](docs/publishing.md).
 
 ## What canonical means here
 
-The root skill folders are the *only* place skill content is edited. All other entries — `.claude/skills/<name>`, `.agents/skills/<name>`, the Codex plugin `skills/` links, and the plugin manifests — point back at them. If your environment cannot follow symlinks, copy the canonical folder into place rather than editing a copy somewhere else.
+The root skill folders are the *only* place skill content is edited. All other entries — `.claude/skills/<name>`, the shared `.agents/skills/<name>` adapters for Codex, Antigravity, and Muse Code, the Codex plugin `skills/` links, and the plugin manifests — point back at them. If your environment cannot follow symlinks, copy the canonical folder into place rather than editing a copy somewhere else.
+
 ---
 
 # docs/contributing.md
@@ -486,11 +639,13 @@ If the skill needs supporting files (reference docs, scripts, examples), put the
 ln -s ../../my-skill .claude/skills/my-skill
 ```
 
-### Codex symlink
+### Shared Codex, Antigravity, and Muse Code symlink
 
 ```bash
 ln -s ../../my-skill .agents/skills/my-skill
 ```
+
+All three agents use this project skill directory. Keep the link relative so it works in a fresh checkout. Muse Code requires a trusted workspace for project discovery. Antigravity's legacy `.agent/skills/` path is described in [the install guide](docs/install.md); new skills in this repo use `.agents/skills/`.
 
 ### Codex plugin marketplace wiring
 
@@ -515,15 +670,16 @@ Create `plugins/my-skill/.codex-plugin/plugin.json`:
   "skills": "./skills/",
   "interface": {
     "displayName": "My Skill",
-    "shortDescription": "<short TUI subtitle>",
+    "shortDescription": "Maintain project documentation",
     "longDescription": "<longer TUI details text>",
     "developerName": "Adam Roberts",
-    "category": "Coding",
+    "category": "Developer Tools",
     "capabilities": ["Interactive", "Read", "Write"],
     "websiteURL": "https://github.com/adamdroberts/agent-skills",
     "defaultPrompt": ["Use my-skill in this repository."],
     "brandColor": "#2563EB",
-    "screenshots": []
+    "composerIcon": "./skills/my-skill/assets/icon.png",
+    "logo": "./skills/my-skill/assets/icon.png"
   }
 }
 ```
@@ -541,7 +697,7 @@ Append the plugin to [`.agents/plugins/marketplace.json`](.agents/plugins/market
     "installation": "AVAILABLE",
     "authentication": "ON_INSTALL"
   },
-  "category": "Coding"
+  "category": "Developer Tools"
 }
 ```
 
@@ -584,11 +740,14 @@ Create `my-skill/.claude-plugin/plugin.json`:
 ```json
 {
   "name": "my-skill",
+  "displayName": "My Skill",
+  "version": "0.1.0",
   "description": "<same one-line summary as SKILL.md>",
   "homepage": "https://github.com/adamdroberts/agent-skills",
   "repository": "https://github.com/adamdroberts/agent-skills",
   "license": "MIT",
-  "author": { "name": "Adam Roberts" },
+  "author": { "name": "Adam Roberts", "url": "https://github.com/adamdroberts" },
+  "icon": "./assets/icon.png",
   "skills": ["./"]
 }
 ```
@@ -621,6 +780,8 @@ claude plugin validate .
 
 Resolve any errors before continuing.
 
+For a public directory listing, add a plugin-local `README.md` with usage and limitations, an icon under `assets/`, and `agents/openai.yaml` for skill UI metadata. Keep Codex listing names and subtitles within 30 characters and use the same release version in both manifests. Add the new skill name to `SKILLS` in `scripts/package_plugins.py`, then follow [publishing.md](docs/publishing.md) to validate and build upload archives. Put Claude directory-only fields such as `icon` in the plugin manifest, not the marketplace entry.
+
 ### Test locally
 
 ```bash
@@ -643,13 +804,104 @@ claude plugin marketplace remove adamdroberts-skills
 Final pre-commit checklist:
 
 - [ ] `SKILL.md` frontmatter has `name` (matching folder) and `description`.
-- [ ] All five adapters exist: `.claude/skills/<name>`, `.agents/skills/<name>`, `.gemini/agents/<name>.md`, `<name>/.claude-plugin/plugin.json`, and `plugins/<name>/.codex-plugin/plugin.json`.
+- [ ] All five adapters exist: `.claude/skills/<name>`, `.agents/skills/<name>` (shared by Codex, Antigravity, and Muse Code), `.gemini/agents/<name>.md`, `<name>/.claude-plugin/plugin.json`, and `plugins/<name>/.codex-plugin/plugin.json`.
+- [ ] Project symlinks resolve to the canonical folders in a fresh checkout.
 - [ ] `.claude-plugin/marketplace.json` and `.agents/plugins/marketplace.json` list the plugin.
 - [ ] `claude plugin validate .` passes and the Codex plugin manifest is valid JSON.
 - [ ] README catalog table includes the new skill.
 - [ ] `llms.txt`, `llms-full.txt`, and `CHANGELOG.md` are updated.
 
+When Muse Code is available, validate the canonical skill and check discovery from the repository root:
+
+```bash
+muse skills validate ./my-skill
+muse skills list --source project --trust-workspace
+muse skills inspect my-skill --source project --trust-workspace
+```
+
+For Antigravity, open the checkout as a workspace and start a new conversation. Check the IDE's **Customizations** menu or invoke `/my-skill` in the app or CLI. Record which runtime checks you performed; resolving the symlinks alone does not verify an agent session.
+
 Commit, push, and the skill is installable remotely on the next `/plugin marketplace update adamdroberts-skills`.
+
+---
+
+# docs/publishing.md
+
+# Publishing the skills
+
+Both skills ship as separate plugins. The repository marketplace is already configured; a public directory listing is a separate submission. This guide records the packaging work and submission routes checked on 2026-10-21. No listing has been submitted or approved as part of this update.
+
+## Build the upload files
+
+From the repository root, run:
+
+```bash
+python3 scripts/package_plugins.py
+```
+
+Python 3 and its standard library are sufficient. The script's `ROOT` constant locates the repository, `SKILLS` selects the two packages, and `--output-dir` controls where generated ZIPs are written (default: ignored `dist/`). Rerunning replaces ZIPs with matching names. Both platform manifests must have the same release version.
+
+| Skill | Claude archive | OpenAI archive |
+|-------|----------------|----------------|
+| Deep Documentation | `dist/deep-documentation-claude-0.1.1.zip` | `dist/deep-documentation-openai-0.1.1.zip` |
+| Truthful Coder | `dist/truthful-coder-claude-0.1.1.zip` | `dist/truthful-coder-openai-0.1.1.zip` |
+
+The archives contain regular files, the MIT license, and the referenced icons. OpenAI archives contain `.codex-plugin/plugin.json` plus `skills/<name>/SKILL.md` and its supporting files. The script reads the canonical folders directly so an upload never depends on the repository's Codex symlinks. Claude ZIPs preserve each canonical plugin root for manual archive distribution; the public Claude directory uses the GitHub paths below.
+
+## Claude directory
+
+After committing and pushing the prepared files, open the [Claude developer portal](https://claude.ai/directory/manage). Create a **Plugin bundle** submission for each row:
+
+| Repository | Plugin path | Display name |
+|------------|-------------|--------------|
+| `adamdroberts/agent-skills` | `deep-documentation` | Deep Documentation |
+| `adamdroberts/agent-skills` | `truthful-coder` | Truthful Coder |
+
+Leave the branch field empty to follow the default branch, or select your release branch/tag. Validate the selected commit, review the imported listing, complete the account-specific data-handling and contact fields, and submit. The portal requires a supported paid plan and a connected GitHub account with push access; publication requires a public repository. Follow [Anthropic's submission guide](https://claude.com/docs/plugins/submit).
+
+The plugin-local READMEs supply listing descriptions, and the manifests supply names, icons, publisher details, documentation links, and support links. The directory reads `icon` from the plugin manifest; do not add it to the marketplace entry. See the [manifest reference](https://code.claude.com/docs/en/plugins/manifest-reference#directory-listing-fields).
+
+## OpenAI directory
+
+OpenAI has a shared plugin directory for ChatGPT and Codex. In [OpenAI Plugins](https://platform.openai.com/plugins), select the owning organization/project and verified developer identity, then upload each `*-openai-0.1.1.zip` as its own plugin. These are skills-only packages with no MCP server or account connection.
+
+Review metadata and skill scan findings, correct any issues in this repository, rebuild, and upload again. Submit the draft for review and publish after approval. The portal may require identity verification or account permissions. See the [OpenAI submission guide](https://developers.openai.com/plugins/deploy/submission). Account attestations and portal checks remain the publisher's steps.
+
+The Codex manifests include listing names and subtitles of at most 30 characters, task descriptions with limitations, and both `composerIcon` and `logo`. The same PNG serves both icon roles. The skills' `agents/openai.yaml` files separately configure skill names, descriptions, default prompts, and icons. No new invocation policy is set.
+
+## Validate and release
+
+```bash
+claude plugin validate . --strict
+claude plugin validate ./deep-documentation --strict --profile directory
+claude plugin validate ./truthful-coder --strict --profile directory
+python3 scripts/package_plugins.py
+```
+
+The directory profile needs a recent Claude Code CLI; these checks were run with 2.1.306. Local validation cannot establish directory approval. Before submitting, test the skills in a clean host session with a disposable repository and confirm the starter prompts and asset references work.
+
+Both skills now use version `0.1.1` in their Claude and Codex manifests. Increase both versions for each skill you release, rebuild the archives, and use the corresponding new filenames. Claude installs previously used commit-based versions; manifest versions must now change for users to receive a release. Keep plugin names stable.
+
+## Icon assets and provenance
+
+| Skill | Canonical image | Design |
+|-------|-----------------|--------|
+| Deep Documentation | [icon.png](deep-documentation/assets/icon.png) | White layered open book on blue |
+| Truthful Coder | [icon.png](truthful-coder/assets/icon.png) | White code brackets and check mark on teal |
+
+Both images were created with the built-in image generation tool for this repository. The actual outputs are square 1254 × 1254 PNGs, each below 5 MiB, copied without modification into the canonical asset folders. Originals remain in the image tool's generated-image cache. No external brand marks or stock assets were used. The prompts requested 1024 × 1024; the tool returned 1254 × 1254.
+
+Final generation prompts:
+
+**Deep Documentation**
+
+> Use case: logo-brand. Asset type: square plugin marketplace icon for the software skill Deep Documentation. Create a refined flat geometric app icon: a white open book with layered page edges and a strong central spine, suggesting comprehensive organised repository documentation. Center the single bold symbol on a solid royal blue #2563EB full-bleed square background. Use simple thick shapes that remain clear at 48 pixels. Balanced generous margins, crisp edges, premium restrained developer-tool identity. Front-on, no perspective, no letters, no typography, no watermark, no border, no extra objects. Output square 1024 by 1024.
+
+**Truthful Coder**
+
+> Use case: logo-brand. Asset type: square plugin marketplace icon for the software skill Truthful Coder. Create a refined flat geometric app icon: two white code angle brackets framing a bold white check mark, signifying transparent coding and disclosed changes. Center the single balanced symbol on a solid deep teal #0F766E full-bleed square background. Use simple thick shapes that remain clear at 48 pixels. Balanced generous margins, crisp edges, premium restrained developer-tool identity. Front-on, no perspective, no letters, no typography, no watermark, no border, no extra objects. Output square 1024 by 1024.
+
+
 ---
 
 # .claude/README.md
@@ -676,6 +928,75 @@ claude --add-dir /path/to/agent-skills
 ```
 
 If your environment does not preserve symlinks, copy the root skill folder into `.claude/skills/<skill-name>/` or `~/.claude/skills/<skill-name>/`.
+
+---
+
+# deep-documentation/README.md
+
+# Deep Documentation
+
+![Deep Documentation icon](deep-documentation/assets/icon.png)
+
+Create and maintain comprehensive repository documentation grounded in the actual project. Deep Documentation guides a coding agent through inspecting the source, organizing documentation for different audiences, and updating READMEs, guides, API references, changelogs, and LLM-friendly indexes together.
+
+Use it when onboarding information is incomplete, documentation has fallen behind the code, or a project needs a browsable documentation set. The skill also covers `llms.txt`, `llms-full.txt`, and repository-local agent guidance so future sessions can find the right information.
+
+## Install and use
+
+In Claude Code:
+
+```text
+/plugin marketplace add adamdroberts/agent-skills
+/plugin install deep-documentation@adamdroberts-skills
+/deep-documentation:deep-documentation Refresh this repository's documentation from the source.
+```
+
+In Codex, add the marketplace with `codex plugin marketplace add adamdroberts/agent-skills`, install Deep Documentation from `/plugins`, and ask:
+
+```text
+Use $deep-documentation to update the README, setup guide, and LLM indexes for this repository.
+```
+
+The agent needs access to the relevant repository and permission to edit its documentation. This is an instruction-based skill: it uses the host agent's available tools, and its output needs review. It does not supply a separate documentation engine, connector, or hosted service.
+
+## Source and support
+
+Read the [skill instructions](deep-documentation/SKILL.md), [installation guide](https://github.com/adamdroberts/agent-skills/blob/main/docs/install.md), or [report an issue](https://github.com/adamdroberts/agent-skills/issues). Published by [Adam Roberts](https://github.com/adamdroberts) under the [MIT license](https://github.com/adamdroberts/agent-skills/blob/main/LICENSE).
+
+---
+
+# truthful-coder/README.md
+
+# Truthful Coder
+
+![Truthful Coder icon](truthful-coder/assets/icon.png)
+
+Make an agent's changes visible while it works. Truthful Coder guides coding agents to announce intended edits, check what actually changed, and disclose every repository or environment change, including incidental changes from commands, formatters, generated files, and configuration updates.
+
+Use it for code, notebook, or configuration work when you want a clear account of the edits and their causes. The workflow distinguishes planned changes from unexpected changes and asks the agent to surface discrepancies promptly.
+
+## Install and use
+
+In Claude Code:
+
+```text
+/plugin marketplace add adamdroberts/agent-skills
+/plugin install truthful-coder@adamdroberts-skills
+/truthful-coder:truthful-coder Make the requested change and disclose every delta.
+```
+
+In Codex, add the marketplace with `codex plugin marketplace add adamdroberts/agent-skills`, install Truthful Coder from `/plugins`, and ask:
+
+```text
+Use $truthful-coder while fixing this bug. Announce the edits and report all actual changes.
+```
+
+The agent needs access to the working files and available change-inspection tools. This skill supplies behavioral instructions; it is not an enforcement mechanism, audit log, or guarantee that every change will be detected. It adds no hooks, telemetry, connectors, or hosted service.
+
+## Source and support
+
+Read the [skill instructions](truthful-coder/SKILL.md), [installation guide](https://github.com/adamdroberts/agent-skills/blob/main/docs/install.md), or [report an issue](https://github.com/adamdroberts/agent-skills/issues). Published by [Adam Roberts](https://github.com/adamdroberts) under the [MIT license](https://github.com/adamdroberts/agent-skills/blob/main/LICENSE).
+
 ---
 
 # deep-documentation/SKILL.md
@@ -967,6 +1288,7 @@ Do not consider the task complete until all of the following are true:
 - updating APIs or tools without updating agent skills
 - rewriting changelog history instead of appending
 - inventing behavior not confirmed by code
+
 ---
 
 # truthful-coder/SKILL.md

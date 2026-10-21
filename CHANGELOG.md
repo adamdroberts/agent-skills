@@ -2,6 +2,26 @@
 
 Append-only history of this repository. Entries are grouped by date.
 
+## 2026-10-21
+
+### Added — marketplace listing metadata and icons
+
+- Added an original PNG icon, a directory listing README, and `agents/openai.yaml` UI metadata to each canonical skill folder. Skill instructions are unchanged.
+- Updated Claude plugin and marketplace display metadata, publisher links, discovery keywords, and plugin-local directory icon/documentation/support fields.
+- Updated Codex listings with public-submission-length subtitles, task descriptions and limitations, support links, and explicit composer/icon paths. Both marketplaces retain the existing plugin identifiers.
+- Set both platforms' plugin manifests to `0.1.1`; future Claude releases now require a version bump instead of relying on a new commit SHA.
+- Added `scripts/package_plugins.py` to generate self-contained Claude and OpenAI ZIPs using regular files, with build output ignored under `dist/`.
+- Added [docs/publishing.md](docs/publishing.md) with directory submission instructions and icon provenance; refreshed the install, architecture, contribution, and LLM documentation. No directory submissions have been made.
+
+## 2026-10-15
+
+### Added — Antigravity and Muse Code setup
+
+- Documented Google Antigravity and Meta Muse Code support through the existing `.agents/skills/` symlinks to the canonical skill folders. No new adapter format or skill-content changes are required.
+- Expanded [docs/install.md](docs/install.md) with shared project installs, copy fallbacks, Antigravity's app / IDE and CLI global locations, legacy path guidance, and Muse Code validation, discovery, trust, and personal-install commands.
+- Updated the README, documentation index, architecture diagram, contribution checklist, `llms.txt`, and `llms-full.txt` to cover both agents.
+- Verification: Muse Code 1.4.7 validated both skills without diagnostics and discovered both existing repository links. Project discovery and inspection passed with symlinks and copies in temporary workspaces; personal installation and discovery passed in a temporary configuration. Antigravity paths were checked against Google's current documentation; interactive Antigravity skill loading was not exercised.
+
 ## 2026-05-02
 
 ### Added — Codex plugin marketplace

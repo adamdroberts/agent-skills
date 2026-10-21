@@ -8,9 +8,10 @@ The canonical skill content lives in the root-level skill folders (`deep-documen
 
 | Page | Covers |
 |------|--------|
-| [install.md](install.md) | All ways to install or load these skills: Claude Code plugin marketplace, Claude Code project skills, Codex plugin marketplace, Codex repository skills, Gemini CLI, and direct clone. |
+| [install.md](install.md) | All ways to install or load these skills: Claude Code plugin marketplace, Claude Code project skills, Codex plugin marketplace, shared repository skills for Codex, Antigravity, and Muse Code, Gemini CLI, and direct clone. Includes personal installs and discovery checks. |
 | [architecture.md](architecture.md) | Repo layout, the canonical-folder + adapter pattern, the symlink/wrapper strategy per agent, and a Mermaid diagram of how the distribution paths share one source of truth. |
 | [contributing.md](contributing.md) | Step-by-step guide for adding a new skill: root folder, `SKILL.md` frontmatter, multi-agent wiring, plugin manifest, and marketplace entry. |
+| [publishing.md](publishing.md) | Claude and OpenAI directory submissions, icon assets, listing metadata, and self-contained upload archives. |
 
 ## Top-level artifacts
 
@@ -27,6 +28,7 @@ The canonical skill content lives in the root-level skill folders (`deep-documen
 |------|------|
 | [../deep-documentation/SKILL.md](../deep-documentation/SKILL.md) | Canonical content of the `deep-documentation` skill. |
 | [../truthful-coder/SKILL.md](../truthful-coder/SKILL.md) | Canonical content of the `truthful-coder` skill. |
+| [../.agents/skills/](../.agents/skills/) | Shared skill adapters for Codex, Google Antigravity, and Meta Muse Code. |
 | [../.claude-plugin/marketplace.json](../.claude-plugin/marketplace.json) | Claude Code marketplace manifest (`adamdroberts-skills`). |
 | [../deep-documentation/.claude-plugin/plugin.json](../deep-documentation/.claude-plugin/plugin.json) | Plugin manifest for `deep-documentation`. |
 | [../truthful-coder/.claude-plugin/plugin.json](../truthful-coder/.claude-plugin/plugin.json) | Plugin manifest for `truthful-coder`. |

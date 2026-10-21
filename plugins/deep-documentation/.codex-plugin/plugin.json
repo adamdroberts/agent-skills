@@ -1,37 +1,40 @@
 {
   "name": "deep-documentation",
-  "version": "0.1.0",
-  "description": "Create, expand, reorganize, and maintain deep repository documentation across READMEs, browsable docs, API/reference pages, llms.txt, llms-full.txt, changelogs, and repo-local agent skills.",
+  "version": "0.1.1",
+  "description": "Create and maintain repository documentation, API references, changelogs, and LLM-friendly indexes grounded in the project source.",
   "author": {
     "name": "Adam Roberts",
     "url": "https://github.com/adamdroberts"
   },
-  "homepage": "https://github.com/adamdroberts/agent-skills",
+  "homepage": "https://github.com/adamdroberts/agent-skills/tree/main/deep-documentation",
   "repository": "https://github.com/adamdroberts/agent-skills",
   "license": "MIT",
   "keywords": [
     "documentation",
-    "skills",
-    "llms.txt",
-    "readme"
+    "readme",
+    "api-reference",
+    "changelog",
+    "llms.txt"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "Deep Documentation",
-    "shortDescription": "Maintain layered repository documentation and LLM indexes",
-    "longDescription": "Create, expand, reorganize, and maintain repository documentation across README files, docs pages, API references, llms.txt, llms-full.txt, changelogs, and repo-local agent guidance.",
+    "shortDescription": "Repository docs that stay live",
+    "longDescription": "For developers and maintainers who need comprehensive repository documentation. Inspect project sources and maintain READMEs, setup guides, API references, changelogs, llms.txt, llms-full.txt, and repository-local agent guidance together. Requires access to the relevant project files and the host agent's editing tools. This instruction-based skill does not supply a hosted documentation service; review generated documentation against the source.",
     "developerName": "Adam Roberts",
-    "category": "Coding",
+    "category": "Developer Tools",
     "capabilities": [
       "Interactive",
       "Read",
       "Write"
     ],
-    "websiteURL": "https://github.com/adamdroberts/agent-skills",
+    "websiteURL": "https://github.com/adamdroberts/agent-skills/tree/main/deep-documentation",
     "defaultPrompt": [
       "Refresh the docs and LLM indexes for this repo."
     ],
     "brandColor": "#2563EB",
-    "screenshots": []
+    "supportURL": "https://github.com/adamdroberts/agent-skills/issues",
+    "composerIcon": "./skills/deep-documentation/assets/icon.png",
+    "logo": "./skills/deep-documentation/assets/icon.png"
   }
 }

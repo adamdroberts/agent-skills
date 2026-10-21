@@ -16,6 +16,8 @@ To pull updates later:
 
 ```text
 /plugin marketplace update adamdroberts-skills
+/plugin update deep-documentation@adamdroberts-skills
+/plugin update truthful-coder@adamdroberts-skills
 ```
 
 The marketplace name is `adamdroberts-skills` (the literal `agent-skills` name is reserved by Anthropic for official use). The two plugins use the same names as the skills they ship.
@@ -27,7 +29,7 @@ Manifests:
 
 Each plugin manifest sets `"skills": ["./"]` so the `SKILL.md` at the plugin root is loaded directly. The `name` field in the SKILL.md frontmatter determines the invocation name.
 
-Versioning: neither manifest pins a `version`, so Claude Code uses the git commit SHA. Every commit on `main` is treated as a new version, and `/plugin marketplace update` will pick it up.
+Versioning: both plugin manifests now set `version` to `0.1.1`. Maintainers must increment the version when releasing changes; a new commit alone does not update a version-pinned installation. See [publishing.md](publishing.md) for release packaging and directory submissions.
 
 ## Claude Code — project skills
 
@@ -104,6 +106,89 @@ path = "/path/to/agent-skills/.agents/skills/deep-documentation/SKILL.md"
 enabled = true
 ```
 
+## Shared project install — Codex, Antigravity, and Muse Code
+
+The existing [`.agents/skills/`](../.agents/skills/) directory serves all three agents. When you open this checkout as your workspace, its symlinks resolve to the canonical root skill folders.
+
+To use the skills in another project, run these commands from that project's root, replacing `/path/to/agent-skills` with the absolute path to this checkout:
+
+```bash
+mkdir -p .agents/skills
+ln -s /path/to/agent-skills/deep-documentation .agents/skills/deep-documentation
+ln -s /path/to/agent-skills/truthful-coder .agents/skills/truthful-coder
+```
+
+Keep the source checkout at that path. If your filesystem or agent cannot follow symlinks, copy the canonical folders instead of creating links:
+
+```bash
+mkdir -p .agents/skills
+cp -R /path/to/agent-skills/deep-documentation .agents/skills/deep-documentation
+cp -R /path/to/agent-skills/truthful-coder .agents/skills/truthful-coder
+```
+
+Choose either links or copies, and use empty destination paths. Copying the adapter entries themselves can leave broken relative links. Copies need to be refreshed after updates; symlinks read the current checkout. On a Git checkout without symlink support, replace the link placeholder files with copies of the canonical folders.
+
+## Google Antigravity
+
+Antigravity's app, CLI, and IDE discover workspace skills at `.agents/skills/<name>/SKILL.md`. Open this checkout as the workspace, or use the shared project install above. The existing adapters provide both skills without additional manifests.
+
+For a personal install, copy the canonical folders into the location for your Antigravity surface:
+
+| Surface | Global skill directory |
+|---------|------------------------|
+| Antigravity app / IDE | `~/.gemini/config/skills/` |
+| Antigravity CLI (`agy`) | `~/.gemini/antigravity-cli/skills/` |
+
+App / IDE:
+
+```bash
+mkdir -p ~/.gemini/config/skills
+cp -R /path/to/agent-skills/deep-documentation ~/.gemini/config/skills/deep-documentation
+cp -R /path/to/agent-skills/truthful-coder ~/.gemini/config/skills/truthful-coder
+```
+
+CLI:
+
+```bash
+mkdir -p ~/.gemini/antigravity-cli/skills
+cp -R /path/to/agent-skills/deep-documentation ~/.gemini/antigravity-cli/skills/deep-documentation
+cp -R /path/to/agent-skills/truthful-coder ~/.gemini/antigravity-cli/skills/truthful-coder
+```
+
+Use empty destinations, as with the shared project install. Start a new conversation and invoke `/deep-documentation` or `/truthful-coder`. In the IDE, inspect the active skills in the agent side panel's **Customizations** menu.
+
+For older setups using `.agent/skills/`, use that directory in the shared project commands instead. Antigravity retains compatibility with that spelling; current installs should use `.agents/skills/`. The IDE also supports the legacy global path `~/.gemini/antigravity/skills/`. Install each skill in one location per scope to avoid duplicate entries.
+
+Locations and invocation follow [Google's Agent skills documentation](https://antigravity.google/docs/skills), checked on 2026-10-15.
+
+## Meta Muse Code
+
+Muse Code uses `.agents/skills/<name>/SKILL.md` for project skills. From this checkout, check that both skills are visible:
+
+```bash
+muse skills list --source project --trust-workspace
+muse skills inspect deep-documentation --source project --trust-workspace
+muse skills inspect truthful-coder --source project --trust-workspace
+```
+
+The list should include `deep-documentation` and `truthful-coder` with paths under `.agents/skills/`. The `--trust-workspace` flag trusts the current workspace for that command only. An untrusted workspace skips project skills; in an interactive session, accept Muse's workspace trust prompt to load them. For another project, use the shared project install above.
+
+To install personal copies for all projects:
+
+```bash
+muse skills validate /path/to/agent-skills/deep-documentation
+muse skills validate /path/to/agent-skills/truthful-coder
+muse skills install /path/to/agent-skills/deep-documentation --scope user
+muse skills install /path/to/agent-skills/truthful-coder --scope user
+muse skills list --source user
+```
+
+Muse installs personal skills under `$XDG_CONFIG_HOME/muse/skills/` when `XDG_CONFIG_HOME` is set, otherwise `~/.config/muse/skills/`. It also discovers personal skills from `~/.agents/skills/`. Use the canonical root folders as install sources.
+
+In an interactive session, `/skills` opens the skill list, `/skills reload` rescans after changes, and `/deep-documentation` or `/truthful-coder` invokes a skill. `/skills diagnostics` helps diagnose missing skills.
+
+The commands above were checked with Muse Code 1.4.7. See [Muse Code's Skills documentation](https://meta-models.github.io/muse-code-sdk/next/guides/extend/skills/) for discovery, trust, and activation details.
+
 ## Gemini CLI
 
 Gemini CLI does not natively load `SKILL.md` files. The repo ships compatibility wrappers in [`.gemini/agents/`](../.gemini/agents/): each `<name>.md` file is a Gemini agent that, when invoked, locates and reads the matching canonical `SKILL.md` and follows it.
@@ -136,5 +221,9 @@ git clone https://github.com/adamdroberts/agent-skills.git
 | Claude Code, one project only | Project skills via `--add-dir` or symlink |
 | Codex, multi-machine | Codex plugin marketplace |
 | Codex, one checkout only | `.agents/skills/` (already wired) |
+| Google Antigravity, one workspace | `.agents/skills/` (already wired) |
+| Google Antigravity, all workspaces | Copy into the global skill directory for the app / IDE or CLI |
+| Meta Muse Code, one project | `.agents/skills/` in a trusted workspace (already wired) |
+| Meta Muse Code, all projects | `muse skills install <canonical-folder> --scope user` |
 | Gemini CLI | `.gemini/agents/` wrappers |
 | Anything else | Read `<skill>/SKILL.md` directly |

@@ -33,11 +33,13 @@ If the skill needs supporting files (reference docs, scripts, examples), put the
 ln -s ../../my-skill .claude/skills/my-skill
 ```
 
-### Codex symlink
+### Shared Codex, Antigravity, and Muse Code symlink
 
 ```bash
 ln -s ../../my-skill .agents/skills/my-skill
 ```
+
+All three agents use this project skill directory. Keep the link relative so it works in a fresh checkout. Muse Code requires a trusted workspace for project discovery. Antigravity's legacy `.agent/skills/` path is described in [the install guide](install.md); new skills in this repo use `.agents/skills/`.
 
 ### Codex plugin marketplace wiring
 
@@ -62,15 +64,16 @@ Create `plugins/my-skill/.codex-plugin/plugin.json`:
   "skills": "./skills/",
   "interface": {
     "displayName": "My Skill",
-    "shortDescription": "<short TUI subtitle>",
+    "shortDescription": "Maintain project documentation",
     "longDescription": "<longer TUI details text>",
     "developerName": "Adam Roberts",
-    "category": "Coding",
+    "category": "Developer Tools",
     "capabilities": ["Interactive", "Read", "Write"],
     "websiteURL": "https://github.com/adamdroberts/agent-skills",
     "defaultPrompt": ["Use my-skill in this repository."],
     "brandColor": "#2563EB",
-    "screenshots": []
+    "composerIcon": "./skills/my-skill/assets/icon.png",
+    "logo": "./skills/my-skill/assets/icon.png"
   }
 }
 ```
@@ -88,7 +91,7 @@ Append the plugin to [`.agents/plugins/marketplace.json`](../.agents/plugins/mar
     "installation": "AVAILABLE",
     "authentication": "ON_INSTALL"
   },
-  "category": "Coding"
+  "category": "Developer Tools"
 }
 ```
 
@@ -131,11 +134,14 @@ Create `my-skill/.claude-plugin/plugin.json`:
 ```json
 {
   "name": "my-skill",
+  "displayName": "My Skill",
+  "version": "0.1.0",
   "description": "<same one-line summary as SKILL.md>",
   "homepage": "https://github.com/adamdroberts/agent-skills",
   "repository": "https://github.com/adamdroberts/agent-skills",
   "license": "MIT",
-  "author": { "name": "Adam Roberts" },
+  "author": { "name": "Adam Roberts", "url": "https://github.com/adamdroberts" },
+  "icon": "./assets/icon.png",
   "skills": ["./"]
 }
 ```
@@ -168,6 +174,8 @@ claude plugin validate .
 
 Resolve any errors before continuing.
 
+For a public directory listing, add a plugin-local `README.md` with usage and limitations, an icon under `assets/`, and `agents/openai.yaml` for skill UI metadata. Keep Codex listing names and subtitles within 30 characters and use the same release version in both manifests. Add the new skill name to `SKILLS` in `scripts/package_plugins.py`, then follow [publishing.md](publishing.md) to validate and build upload archives. Put Claude directory-only fields such as `icon` in the plugin manifest, not the marketplace entry.
+
 ### Test locally
 
 ```bash
@@ -190,10 +198,21 @@ claude plugin marketplace remove adamdroberts-skills
 Final pre-commit checklist:
 
 - [ ] `SKILL.md` frontmatter has `name` (matching folder) and `description`.
-- [ ] All five adapters exist: `.claude/skills/<name>`, `.agents/skills/<name>`, `.gemini/agents/<name>.md`, `<name>/.claude-plugin/plugin.json`, and `plugins/<name>/.codex-plugin/plugin.json`.
+- [ ] All five adapters exist: `.claude/skills/<name>`, `.agents/skills/<name>` (shared by Codex, Antigravity, and Muse Code), `.gemini/agents/<name>.md`, `<name>/.claude-plugin/plugin.json`, and `plugins/<name>/.codex-plugin/plugin.json`.
+- [ ] Project symlinks resolve to the canonical folders in a fresh checkout.
 - [ ] `.claude-plugin/marketplace.json` and `.agents/plugins/marketplace.json` list the plugin.
 - [ ] `claude plugin validate .` passes and the Codex plugin manifest is valid JSON.
 - [ ] README catalog table includes the new skill.
 - [ ] `llms.txt`, `llms-full.txt`, and `CHANGELOG.md` are updated.
+
+When Muse Code is available, validate the canonical skill and check discovery from the repository root:
+
+```bash
+muse skills validate ./my-skill
+muse skills list --source project --trust-workspace
+muse skills inspect my-skill --source project --trust-workspace
+```
+
+For Antigravity, open the checkout as a workspace and start a new conversation. Check the IDE's **Customizations** menu or invoke `/my-skill` in the app or CLI. Record which runtime checks you performed; resolving the symlinks alone does not verify an agent session.
 
 Commit, push, and the skill is installable remotely on the next `/plugin marketplace update adamdroberts-skills`.
