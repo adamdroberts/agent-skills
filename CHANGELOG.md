@@ -2,6 +2,14 @@
 
 Append-only history of this repository. Entries are grouped by date.
 
+## 2026-10-22
+
+### Fixed — directory README asset references
+
+- Removed redundant local icon embeds from both plugin READMEs to address the reported `UNREAD_ASSET_REFERENCED` review hold. Listing icons remain declared in the manifests; no code executes the PNGs.
+- Preserved supported directory listing fields and repository adapter symlinks, and documented why their informational warnings do not require removal. Corrected the local validation commands to match the installed Claude Code CLI.
+- Synchronized the publishing guide and LLM bundle with the Claude listing correction. Hosted directory validation and approval remain separate publisher steps.
+
 ## 2026-10-21
 
 ### Added — marketplace listing metadata and icons

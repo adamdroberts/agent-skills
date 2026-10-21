@@ -1,7 +1,5 @@
 # Deep Documentation
 
-![Deep Documentation icon](assets/icon.png)
-
 Create and maintain comprehensive repository documentation grounded in the actual project. Deep Documentation guides a coding agent through inspecting the source, organizing documentation for different audiences, and updating READMEs, guides, API references, changelogs, and LLM-friendly indexes together.
 
 Use it when onboarding information is incomplete, documentation has fallen behind the code, or a project needs a browsable documentation set. The skill also covers `llms.txt`, `llms-full.txt`, and repository-local agent guidance so future sessions can find the right information.

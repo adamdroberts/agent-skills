@@ -1,7 +1,5 @@
 # Truthful Coder
 
-![Truthful Coder icon](assets/icon.png)
-
 Make an agent's changes visible while it works. Truthful Coder guides coding agents to announce intended edits, check what actually changed, and disclose every repository or environment change, including incidental changes from commands, formatters, generated files, and configuration updates.
 
 Use it for code, notebook, or configuration work when you want a clear account of the edits and their causes. The workflow distinguishes planned changes from unexpected changes and asks the agent to surface discrepancies promptly.

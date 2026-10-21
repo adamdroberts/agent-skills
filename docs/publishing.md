@@ -1,6 +1,6 @@
 # Publishing the skills
 
-Both skills ship as separate plugins. The repository marketplace is already configured; a public directory listing is a separate submission. This guide records the packaging work and submission routes checked on 2026-10-21. No listing has been submitted or approved as part of this update.
+Both skills ship as separate plugins. The repository marketplace is already configured; a public directory listing is a separate submission. Submission routes were checked on 2026-10-21; the local validation guidance and directory warning notes were updated on 2026-10-22. Preparing these files does not publish or approve a listing.
 
 ## Build the upload files
 
@@ -32,6 +32,19 @@ Leave the branch field empty to follow the default branch, or select your releas
 
 The plugin-local READMEs supply listing descriptions, and the manifests supply names, icons, publisher details, documentation links, and support links. The directory reads `icon` from the plugin manifest; do not add it to the marketplace entry. See the [manifest reference](https://code.claude.com/docs/en/plugins/manifest-reference#directory-listing-fields).
 
+### Directory validation warnings
+
+The directory report supplied on 2026-10-22 flagged the redundant image embeds in both plugin READMEs as `UNREAD_ASSET_REFERENCED`. The READMEs no longer embed the local PNGs; the manifests still reference them for listing icons. Neither plugin runs an image through a shell or interpreter.
+
+| Report code | Handling in this repository |
+|-------------|-----------------------------|
+| `UNREAD_ASSET_REFERENCED` | Removed the two README image embeds that triggered the review hold. Revalidate the updated commit in the directory to confirm its result. |
+| `UNKNOWN_KEY` / `UNKNOWN_KEY_CROSS_TOOL` | Keep `documentationUrl`, `supportUrl`, and `icon`: the directory reads these listing fields, although Claude Code ignores them at load time. |
+| `ARCHIVE_SYMLINK_SKIPPED` | The reported links are repository adapters outside both Claude plugin roots. Claude loads regular files from the canonical folders; OpenAI upload ZIPs contain real copies of the skills. Preserve the links used by other local installation paths. |
+| `ASSETS_PASSED_UNREAD` | Informational: the PNGs are listing assets, not executable components. Keep the images for the directory and skill UI. |
+
+These notes explain this report; they do not replace review of new findings or establish directory approval.
+
 ## OpenAI directory
 
 OpenAI has a shared plugin directory for ChatGPT and Codex. In [OpenAI Plugins](https://platform.openai.com/plugins), select the owning organization/project and verified developer identity, then upload each `*-openai-0.1.1.zip` as its own plugin. These are skills-only packages with no MCP server or account connection.
@@ -44,12 +57,12 @@ The Codex manifests include listing names and subtitles of at most 30 characters
 
 ```bash
 claude plugin validate . --strict
-claude plugin validate ./deep-documentation --strict --profile directory
-claude plugin validate ./truthful-coder --strict --profile directory
+claude plugin validate ./deep-documentation --strict
+claude plugin validate ./truthful-coder --strict
 python3 scripts/package_plugins.py
 ```
 
-The directory profile needs a recent Claude Code CLI; these checks were run with 2.1.306. Local validation cannot establish directory approval. Before submitting, test the skills in a clean host session with a disposable repository and confirm the starter prompts and asset references work.
+These local manifest checks use Claude Code 2.1.304, whose validator does not offer `--profile directory`. The CLI accepts the directory listing fields without warnings. The hosted directory performs additional checks, including the asset-reference and archive-link checks above; rerun it against the updated commit. Local validation cannot establish directory approval. Before submitting, test the skills in a clean host session with a disposable repository and confirm the starter prompts and asset references work.
 
 Both skills now use version `0.1.1` in their Claude and Codex manifests. Increase both versions for each skill you release, rebuild the archives, and use the corresponding new filenames. Claude installs previously used commit-based versions; manifest versions must now change for users to receive a release. Keep plugin names stable.
 
