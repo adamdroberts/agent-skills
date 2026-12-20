@@ -18,8 +18,8 @@ The tests build temporary archives, compare packaged files with the original ski
 
 | Skill | OpenAI upload | Claude manual distribution |
 |-------|---------------|----------------------------|
-| Deep Documentation | `dist/deep-documentation-openai-0.1.3.zip` | `dist/deep-documentation-claude-0.1.3.zip` |
-| Truthful Coder | `dist/truthful-coder-openai-0.1.3.zip` | `dist/truthful-coder-claude-0.1.3.zip` |
+| Deep Documentation | `dist/deep-documentation-openai-0.1.4.zip` | `dist/deep-documentation-claude-0.1.4.zip` |
+| Truthful Coder | `dist/truthful-coder-openai-0.1.4.zip` | `dist/truthful-coder-claude-0.1.4.zip` |
 
 Keep the plugin names stable. For each release, increment the version for the affected skill in its Claude, Codex, Grok terminal and Grok editor manifests. Refresh the [Grok preview index](#grok-marketplace) and rebuild. The packager checks matching identities and versions. Only the target platform's manifest goes into each ZIP.
 
@@ -33,6 +33,12 @@ In the [Claude developer portal](https://claude.ai/directory/manage), open the e
 | `adamdroberts/agent-skills` | `truthful-coder` | Truthful Coder |
 
 Check the branch or tag and commit before reviewing the imported listing. Complete the data-handling and contact fields for the submitting account. The directory reads GitHub directly. The Claude ZIPs are for manual distribution. See [Submit your plugin](https://claude.com/docs/plugins/submit).
+
+### Listing READMEs
+
+The directory report flagged `README.md (install)` under **Files with commands or web addresses**. Both plugin folders now use a plain-language listing with an example request, expected behavior, access requirements and privacy information. Keep setup commands, platform-specific examples and web links in the [repository install guide](install.md), outside the submitted folders. The manifest fields still supply the listing links.
+
+The packager checks the two plugin READMEs for common command and link patterns, fenced code examples and the standalone word `install`. These are local checks for this repository. Claude Code 2.1.353 suggests adding an install line even after strict validation passes. Keep that example in the guide to avoid reintroducing the reported issue. Anthropic's [pre-submission checklist](https://claude.com/docs/plugins/pre-submission-checklist#readme-and-license) also requires at least 40 words outside code blocks. Review the hosted result for the new commit.
 
 ### Image and font review
 

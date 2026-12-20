@@ -51,6 +51,21 @@ def check_claude_assets(name, files, manifest):
             raise ValueError(f"Image or font reference in {name}/{path}")
 
 
+def check_listing_readme(name, text):
+    """Keep setup examples and web links in the repository guide."""
+    for number, line in enumerate(text.splitlines(), 1):
+        if re.search(r"https?://|www\.|\]\(|\b[\w.-]+\.(?:com|org|net|dev|io)\b", line, re.I):
+            raise ValueError(f"{name}/README.md:{number}: move links to docs/install.md")
+        if re.search(
+            r"```|~~~|^\s*(?:/|\$ )|\binstall\b|/plugin\b|"
+            r"\b(?:codex|claude|grok) plugin (?:marketplace|add|remove|update|list)\b",
+            line, re.I,
+        ):
+            raise ValueError(f"{name}/README.md:{number}: move commands to docs/install.md")
+    if len(re.findall(r"\b\w+\b", text)) < 40:
+        raise ValueError(f"{name}/README.md: include at least 40 words of listing text")
+
+
 def openai_ui(content, icon):
     """Add the shared icon to the OpenAI copy of the skill UI metadata."""
     header, newline, body = content.partition(b"\n")
@@ -79,6 +94,7 @@ def build(output_dir):
         files = skill_files(name)
         claude = json.loads(files[CLAUDE_MANIFEST])
         check_claude_assets(name, files, claude)
+        check_listing_readme(name, files["README.md"].decode("utf-8"))
         codex = json.loads(
             (ROOT / "plugins" / name / ".codex-plugin/plugin.json").read_text()
         )

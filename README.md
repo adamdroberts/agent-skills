@@ -19,7 +19,7 @@ The recommended path for Claude Code is the plugin marketplace:
 /plugin install truthful-coder@adamdroberts-skills
 ```
 
-The marketplace name is `adamdroberts-skills` (the literal `agent-skills` is reserved by Anthropic). Refresh the catalog with `/plugin marketplace update adamdroberts-skills`, then run `/plugin update <name>@adamdroberts-skills` for each installed plugin. Releases use explicit manifest versions, currently `0.1.3`.
+The marketplace name is `adamdroberts-skills` (the literal `agent-skills` is reserved by Anthropic). Refresh the catalog with `/plugin marketplace update adamdroberts-skills`, then run `/plugin update <name>@adamdroberts-skills` for each installed plugin. Releases use explicit manifest versions, currently `0.1.4`.
 
 Codex can also add this repository as a plugin marketplace:
 

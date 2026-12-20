@@ -1,35 +1,17 @@
 # Deep Documentation
 
-Create and maintain comprehensive repository documentation grounded in the actual project. Deep Documentation guides a coding agent through inspecting the source, organizing documentation for different audiences, and updating READMEs, guides, API references, changelogs, and LLM-friendly indexes together.
+Deep Documentation helps a coding assistant keep a project's documentation consistent with its source. The assistant compares existing guides with the project files, identifies gaps and updates the affected pages together. It can also maintain the changelog and the indexes that help other assistants find the right material.
 
-Use it when onboarding information is incomplete, documentation has fallen behind the code, or a project needs a browsable documentation set. The skill also covers `llms.txt`, `llms-full.txt`, and repository-local agent guidance so future sessions can find the right information.
+## Example request
 
-## Install and use
+“Use Deep Documentation to check the quick start against the project configuration. Correct outdated steps in the README and the setup guide, then tell me which steps you could verify.”
 
-In Claude Code:
+## Access and limits
 
-```text
-/plugin marketplace add adamdroberts/agent-skills
-/plugin install deep-documentation@adamdroberts-skills
-/deep-documentation:deep-documentation Refresh this repository's documentation from the source.
-```
-
-In Codex, add the marketplace with `codex plugin marketplace add adamdroberts/agent-skills`, install Deep Documentation from `/plugins`, and ask:
-
-```text
-Use $deep-documentation to update the README, setup guide, and LLM indexes for this repository.
-```
-
-The agent needs access to the relevant repository and permission to edit its documentation. This is an instruction-based skill: it uses the host agent's available tools, and its output needs review. It does not supply a separate documentation engine, connector, or hosted service.
-
-In Grok Build, enable the plugin for your project and try this prompt.
-
-```text
-Use Deep Documentation to compare the README with the project and update the setup instructions.
-```
+The assistant needs access to the relevant source files and permission to edit the documentation. It can only verify behavior that the available files and tools expose. Review the proposed changes before sharing them with readers.
 
 ## Privacy and support
 
-This skill runs through your coding assistant and requires no separate account, credentials or service. It collects no data. See the [privacy policy](https://github.com/adamdroberts/agent-skills/blob/main/PRIVACY.md) for how your assistant and its tools handle project files.
+The skill provides written guidance. It collects no data, contacts no services and requires no separate account. Your assistant handles project files under its own permissions and privacy settings.
 
-Read the [skill instructions](SKILL.md), [installation guide](https://github.com/adamdroberts/agent-skills/blob/main/docs/install.md), or [report an issue](https://github.com/adamdroberts/agent-skills/issues). Published by [Adam Roberts](https://github.com/adamdroberts) under the [MIT license](https://github.com/adamdroberts/agent-skills/blob/main/LICENSE).
+Adam Roberts publishes this skill under the MIT license. Report problems through the project issue tracker.

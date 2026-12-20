@@ -1,6 +1,6 @@
 {
   "name": "truthful-coder",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Guide coding agents to announce intended edits, track actual changes, and disclose every repository or environment change, including incidental edits.",
   "author": {
     "name": "Adam Roberts",

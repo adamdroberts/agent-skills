@@ -2,6 +2,8 @@
 
 The same canonical skills are exposed through several distribution paths. Pick the one that matches your agent.
 
+Read the skill instructions for [Deep Documentation](../deep-documentation/SKILL.md) or [Truthful Coder](../truthful-coder/SKILL.md). [Adam Roberts](https://github.com/adamdroberts) publishes both under the [MIT license](../LICENSE). See the [privacy policy](../PRIVACY.md) or [report an issue](https://github.com/adamdroberts/agent-skills/issues).
+
 ## Claude Code — plugin marketplace (recommended)
 
 Install remotely with no clone. Inside Claude Code:
@@ -10,6 +12,13 @@ Install remotely with no clone. Inside Claude Code:
 /plugin marketplace add adamdroberts/agent-skills
 /plugin install deep-documentation@adamdroberts-skills
 /plugin install truthful-coder@adamdroberts-skills
+```
+
+Try either skill in a project you want to edit.
+
+```text
+/deep-documentation:deep-documentation Refresh this repository's documentation from the source.
+/truthful-coder:truthful-coder Make the requested change and disclose every delta.
 ```
 
 To pull updates later:
@@ -29,7 +38,7 @@ Manifests:
 
 Each plugin manifest sets `"skills": ["./"]` so the `SKILL.md` at the plugin root is loaded directly. The `name` field in the SKILL.md frontmatter determines the invocation name.
 
-Both Claude manifests specify version `0.1.3`. Maintainers must increment the version with each release so installed plugins receive the update. See [publishing.md](publishing.md) for release packaging and directory submissions.
+Both Claude manifests specify version `0.1.4`. Maintainers must increment the version with each release so installed plugins receive the update. See [publishing.md](publishing.md) for release packaging and directory submissions.
 
 ## Claude Code — project skills
 
@@ -75,6 +84,13 @@ codex plugin marketplace add adamdroberts/agent-skills
 ```
 
 Then open Codex, go to the Plugins panel, and install `deep-documentation` or `truthful-coder` from the `adamdroberts-skills` marketplace.
+
+To ask for a skill by name, try one of these prompts.
+
+```text
+Use $deep-documentation to update the README, setup guide, and LLM indexes for this repository.
+Use $truthful-coder while fixing this bug. Announce the edits and report all actual changes.
+```
 
 If you had already added the marketplace before Codex plugin manifests were present, refresh the cached checkout:
 

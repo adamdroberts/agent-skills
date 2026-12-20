@@ -183,7 +183,9 @@ claude plugin validate .
 
 Resolve any errors before continuing.
 
-For a public directory listing, add a plugin-local `README.md` with usage and limitations, a single `assets/icon.png`, and `agents/openai.yaml` for skill UI metadata. Start the YAML with `interface:` and leave out `icon_small` and `icon_large`. The packager adds them to the OpenAI ZIP. Only the Claude manifest's `icon` field may mention the image in the plugin folder. Keep Codex listing names and subtitles within 30 characters and use the same release version across all four plugin manifests. Check that the [privacy policy](../PRIVACY.md) covers the new skill and update it to reflect actual data handling before linking it. Add the new skill name to `SKILLS` in `scripts/package_plugins.py`, then follow [publishing.md](publishing.md) to validate and build upload archives. Put Claude directory-only fields such as `icon` in the plugin manifest, not the marketplace entry.
+For a public listing, write at least 40 words of prose in the plugin's `README.md`. Describe the task, an example request, access requirements, limitations and data handling. Keep commands, code blocks and links in the [install guide](install.md). See the [listing checks](publishing.md#listing-readmes).
+
+Add a single `assets/icon.png` and `agents/openai.yaml` for skill UI metadata. Start the YAML with `interface:` and leave out `icon_small` and `icon_large`. The packager adds them to the OpenAI ZIP. Only the Claude manifest's `icon` field may mention the image in the plugin folder. Keep Codex listing names and subtitles within 30 characters and use the same release version across all four plugin manifests. Check that the [privacy policy](../PRIVACY.md) covers the new skill and update it to reflect actual data handling before linking it. Add the new skill name to `SKILLS` in `scripts/package_plugins.py`, then follow [publishing.md](publishing.md) to validate and build upload archives. Put Claude directory-only fields such as `icon` in the plugin manifest, not the marketplace entry.
 
 ### Test locally
 

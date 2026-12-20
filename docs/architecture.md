@@ -168,7 +168,7 @@ Codex plugin metadata is separate because Codex uses a different manifest shape.
 
 ## Versioning
 
-Each plugin uses version `0.1.3` across Claude, Codex and the two Grok formats. Increment all four manifests for a skill when releasing changed skill content, metadata or assets. Regenerate [Grok's component index](publishing.md#grok-marketplace) with the new version. The Claude marketplace catalog omits duplicate version fields so the per-plugin manifest remains authoritative. Earlier Claude releases omitted versions and used the git commit SHA; versioned releases require an explicit bump for users to receive updates.
+Each plugin uses version `0.1.4` across Claude, Codex and the two Grok formats. Increment all four manifests for a skill when releasing changed skill content, metadata or assets. Regenerate [Grok's component index](publishing.md#grok-marketplace) with the new version. The Claude marketplace catalog omits duplicate version fields so the per-plugin manifest remains authoritative. Earlier Claude releases omitted versions and used the git commit SHA; versioned releases require an explicit bump for users to receive updates.
 
 ## Directory upload packages
 

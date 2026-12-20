@@ -1,35 +1,17 @@
 # Truthful Coder
 
-Make an agent's changes visible while it works. Truthful Coder guides coding agents to announce intended edits, check what actually changed, and disclose every repository or environment change, including incidental changes from commands, formatters, generated files, and configuration updates.
+Truthful Coder helps you review the changes a coding assistant makes to your project. Before editing, the assistant explains which files it expects to touch. Afterwards, it checks the actual changes against that plan and calls out surprises, such as a formatter rewriting another file.
 
-Use it for code, notebook, or configuration work when you want a clear account of the edits and their causes. The workflow distinguishes planned changes from unexpected changes and asks the agent to surface discrepancies promptly.
+## Example request
 
-## Install and use
+“Use Truthful Coder to fix the typo in the settings screen. Tell me what you plan to edit first. Afterwards, show me which files changed and separate your edits from my existing work.”
 
-In Claude Code:
+## Access and limits
 
-```text
-/plugin marketplace add adamdroberts/agent-skills
-/plugin install truthful-coder@adamdroberts-skills
-/truthful-coder:truthful-coder Make the requested change and disclose every delta.
-```
-
-In Codex, add the marketplace with `codex plugin marketplace add adamdroberts/agent-skills`, install Truthful Coder from `/plugins`, and ask:
-
-```text
-Use $truthful-coder while fixing this bug. Announce the edits and report all actual changes.
-```
-
-The agent needs access to the working files and available change-inspection tools. This skill supplies behavioral instructions; it is not an enforcement mechanism, audit log, or guarantee that every change will be detected. It adds no hooks, telemetry, connectors, or hosted service.
-
-In Grok Build, enable the plugin for your project and try this prompt.
-
-```text
-Use Truthful Coder to fix the typo I selected. Tell me your plan first, then show me which files changed.
-```
+The assistant needs permission to read the relevant files, make the requested edits and inspect the changes. Its report depends on what its tools can see. The skill cannot prevent edits or guarantee a complete audit trail.
 
 ## Privacy and support
 
-This skill runs through your coding assistant and requires no separate account, credentials or service. It collects no data. See the [privacy policy](https://github.com/adamdroberts/agent-skills/blob/main/PRIVACY.md) for how your assistant and its tools handle project files.
+The skill provides written guidance. It collects no data, contacts no services and requires no separate account. Your assistant handles project files under its own permissions and privacy settings.
 
-Read the [skill instructions](SKILL.md), [installation guide](https://github.com/adamdroberts/agent-skills/blob/main/docs/install.md), or [report an issue](https://github.com/adamdroberts/agent-skills/issues). Published by [Adam Roberts](https://github.com/adamdroberts) under the [MIT license](https://github.com/adamdroberts/agent-skills/blob/main/LICENSE).
+Adam Roberts publishes this skill under the MIT license. Report problems through the project issue tracker.

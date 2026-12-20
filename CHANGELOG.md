@@ -4,6 +4,11 @@ Append-only history of this repository. Entries are grouped by date.
 
 ## 2026-12-20
 
+### Revised Claude directory listings for both plugins 0.1.4
+
+- Replaced the commands and links in both plugin READMEs with plain-language examples, permissions, limitations and privacy information. Preserved the platform-specific instructions and links in the [install guide](docs/install.md).
+- Added a release check and regression tests for the reported README pattern and the minimum listing length. Rebuilt the Claude and OpenAI packages and refreshed the Grok index. Hosted review remains pending.
+
 ### Fixed Claude directory image references in both plugins 0.1.3
 
 - Preserved both original PNGs and left the Claude manifest as the only file in each plugin folder that references the icon. Moved Grok editor logos to the repository catalog and added the OpenAI skill icon paths during ZIP creation.

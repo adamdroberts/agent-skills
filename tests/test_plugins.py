@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 from zipfile import ZipFile
 
-from scripts.package_plugins import ROOT, SKILLS, build, check_claude_assets
+from scripts.package_plugins import ROOT, SKILLS, build, check_claude_assets, check_listing_readme
 
 
 def read_json(path):
@@ -75,6 +75,31 @@ class PluginTests(unittest.TestCase):
                 check_claude_assets("example", {**files, path: content}, manifest)
         with self.assertRaisesRegex(ValueError, "Image or font reference"):
             check_claude_assets("example", files, {**manifest, "description": "See icon.png"})
+
+    def test_listing_readmes_keep_commands_and_links_in_the_guide(self):
+        guide = (ROOT / "docs/install.md").read_text()
+        for name in SKILLS:
+            listing = (ROOT / name / "README.md").read_text()
+            check_listing_readme(name, listing)
+            check_listing_readme(name, listing + "The Claude plugin can update a `README`.")
+            self.assertIn(f"/plugin install {name}@", guide)
+            self.assertIn(f"/{name}:{name} ", guide)
+            for example in (
+                f"/plugin install {name}@adamdroberts-skills",
+                "/plugin marketplace add adamdroberts/agent-skills",
+                "codex plugin marketplace add adamdroberts/agent-skills",
+                "## Install and use",
+                "Read the [guide](https://example.org/guide).",
+                "See https://example.org or www.example.org.",
+                "See github.com/adamdroberts/agent-skills.",
+                "```bash",
+            ):
+                with self.subTest(name=name, example=example), self.assertRaisesRegex(
+                    ValueError, "docs/install.md"
+                ):
+                    check_listing_readme(name, listing + example)
+        with self.assertRaisesRegex(ValueError, "40 words"):
+            check_listing_readme("example", "# Short listing")
 
     def test_archives_are_self_contained(self):
         for name in SKILLS:
