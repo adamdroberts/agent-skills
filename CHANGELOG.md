@@ -2,6 +2,15 @@
 
 Append-only history of this repository. Entries are grouped by date.
 
+## 2026-12-20
+
+### Prepared Deep Documentation and Truthful Coder 0.1.2
+
+- Added the [no-data policy](PRIVACY.md) to both OpenAI packages and linked it from the listings. Updated subtitles and prompts to describe the tasks each skill guides.
+- Added Grok terminal and editor catalogs, per-plugin metadata and the generated skill preview. Both read the original skill files. The packager checks version consistency and excludes Grok metadata from Claude and OpenAI ZIPs.
+- Documented how to retry Claude's `LOCAL_CODE_NOT_CHECKED` and why the supported icon and listing links remain. See the [publishing guide](docs/publishing.md).
+- Verified both source and packaged Claude manifests with strict directory checks, and checked Codex discovery from source and unpacked ZIPs. The Grok catalog and editor template validators passed. Hosted reviews and in-app Grok testing remain with the publisher.
+
 ## 2026-10-22
 
 ### Fixed — directory README asset references

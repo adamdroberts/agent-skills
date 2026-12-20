@@ -1,0 +1,16 @@
+{
+  "name": "adamdroberts-skills",
+  "owner": {
+    "name": "Adam Roberts"
+  },
+  "plugins": [
+    {
+      "name": "deep-documentation",
+      "source": "deep-documentation"
+    },
+    {
+      "name": "truthful-coder",
+      "source": "truthful-coder"
+    }
+  ]
+}

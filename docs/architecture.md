@@ -8,6 +8,7 @@ The repo follows a **canonical-folder + adapter** pattern so every supported age
 agent-skills/
 ├── README.md                           project overview + skill catalog
 ├── CHANGELOG.md                        append-only history
+├── PRIVACY.md                          shared no-data policy
 ├── LICENSE
 ├── llms.txt                            concise LLM index
 ├── llms-full.txt                       bundled docs for ingestion
@@ -24,14 +25,24 @@ agent-skills/
 │   ├── README.md                       directory listing and usage
 │   ├── agents/openai.yaml              skill UI metadata
 │   ├── assets/icon.png                 shared marketplace icon
-│   └── .claude-plugin/plugin.json      Claude Code plugin manifest
+│   ├── .claude-plugin/plugin.json      Claude Code plugin manifest
+│   ├── .grok-plugin/plugin.json        Grok terminal manifest
+│   └── .cursor-plugin/plugin.json      Grok Build editor manifest
 │
 ├── truthful-coder/                     ← canonical skill folder
 │   ├── SKILL.md                        ← source of truth
 │   ├── README.md                       directory listing and usage
 │   ├── agents/openai.yaml              skill UI metadata
 │   ├── assets/icon.png                 shared marketplace icon
-│   └── .claude-plugin/plugin.json      Claude Code plugin manifest
+│   ├── .claude-plugin/plugin.json      Claude Code plugin manifest
+│   ├── .grok-plugin/plugin.json        Grok terminal manifest
+│   └── .cursor-plugin/plugin.json      Grok Build editor manifest
+│
+├── .grok-plugin/
+│   ├── marketplace.json                Grok terminal catalog
+│   └── plugin-index.json               generated preview of plugin components
+├── .cursor-plugin/
+│   └── marketplace.json                Grok Build editor catalog
 │
 ├── .claude-plugin/
 │   └── marketplace.json                marketplace catalog (`adamdroberts-skills`)
@@ -57,6 +68,7 @@ agent-skills/
 │       ├── .codex-plugin/plugin.json
 │       └── skills/truthful-coder -> ../../../truthful-coder
 │
+├── tests/test_plugins.py               catalog and ZIP checks
 ├── scripts/package_plugins.py          builds regular-file upload ZIPs
 ├── dist/                               generated ZIPs (gitignored)
 │
@@ -99,6 +111,11 @@ flowchart LR
         CDXP["plugins/&lt;name&gt;/.codex-plugin/<br/>plugin.json<br/>skills: './skills/'"]
     end
 
+    subgraph Grok["Grok Build"]
+        CLI[".grok-plugin/ terminal catalog"]
+        Editor[".cursor-plugin/ editor catalog"]
+    end
+
     subgraph Gemini["Gemini CLI"]
         GEM[".gemini/agents/&lt;name&gt;.md<br/>(wrapper, reads SKILL.md)"]
     end
@@ -113,6 +130,10 @@ flowchart LR
     DD --> CDXP
     TC --> CDXP
     CDXP --> CDXM
+    DD --> CLI
+    TC --> CLI
+    DD --> Editor
+    TC --> Editor
     DD -.reads at runtime.-> GEM
     TC -.reads at runtime.-> GEM
 ```
@@ -125,6 +146,7 @@ flowchart LR
 | Claude Code (marketplace) | Plugin manifests | The marketplace catalog references each canonical folder as a plugin source. Each plugin's `plugin.json` sets `"skills": ["./"]` so the SKILL.md at the plugin root is loaded directly, with the skill name coming from the SKILL.md frontmatter. |
 | Codex (plugin marketplace) | Codex plugin manifests | Codex reads `.agents/plugins/marketplace.json` and per-plugin `.codex-plugin/plugin.json` manifests. Its `skills` field is a string path, so each Codex plugin root exposes `./skills/` as a symlink back to the canonical folder. |
 | Codex (repository skills) | Symlink | Codex discovers skills under `.agents/skills/` and follows symlinks. |
+| Grok Build | Two manifests per skill | The terminal reads `.grok-plugin/plugin.json` with an explicit root skill path. The editor reads `.cursor-plugin/plugin.json` and discovers the root skill automatically. |
 | Google Antigravity | Shared symlink | The app, CLI, and IDE use `.agents/skills/` for workspace skills. The existing canonical-folder links provide this layout; copies can be used where symlinks are unavailable. |
 | Meta Muse Code | Shared symlink | Muse Code discovers `.agents/skills/` in trusted workspaces. Local discovery was verified with Muse Code 1.4.7. Personal installs can copy the canonical folder with `muse skills install`. |
 | Gemini CLI | Markdown wrapper | Gemini does not natively load `SKILL.md` files, so the wrapper is a Gemini agent that locates and reads the canonical `SKILL.md` at runtime and treats it as authoritative. |
@@ -146,13 +168,13 @@ Codex plugin metadata is separate because Codex uses a different manifest shape.
 
 ## Versioning
 
-Both Claude and Codex plugin manifests use version `0.1.1`. Increment both manifests for a skill when releasing changed skill content, metadata, or assets. The Claude marketplace catalog omits duplicate version fields so the per-plugin manifest remains authoritative. Earlier Claude releases omitted versions and used the git commit SHA; versioned releases require an explicit bump for users to receive updates.
+Each plugin uses version `0.1.2` across Claude, Codex and the two Grok formats. Increment all four manifests for a skill when releasing changed skill content, metadata or assets. Regenerate [Grok's component index](publishing.md#grok-marketplace) with the new version. The Claude marketplace catalog omits duplicate version fields so the per-plugin manifest remains authoritative. Earlier Claude releases omitted versions and used the git commit SHA; versioned releases require an explicit bump for users to receive updates.
 
 ## Directory upload packages
 
 Claude directory submissions point directly at the canonical skill folders, which contain regular files and their own README, manifest, and icon. Codex plugin and skill UI metadata reference the same canonical PNG image. The repository's existing Codex adapters continue to use symlinks during development.
 
-`scripts/package_plugins.py` builds one Claude ZIP and one OpenAI ZIP per skill into ignored `dist/`. It reads the canonical files directly, embeds the repository license, and writes regular ZIP entries with stable timestamps and permissions. OpenAI archives put the skill under `skills/<name>/` and the Codex manifest at `.codex-plugin/plugin.json`; no symlink or external checkout is needed after extraction. See [publishing.md](publishing.md).
+`scripts/package_plugins.py` builds one Claude ZIP and one OpenAI ZIP per skill into ignored `dist/`. It reads the canonical files directly, embeds the repository license, and writes regular ZIP entries with stable timestamps and permissions. OpenAI archives include `PRIVACY.md`, the skill under `skills/<name>/` and the Codex manifest at `.codex-plugin/plugin.json`. Both ZIP formats omit the Grok manifests. Grok reads the repository directly. See [publishing.md](publishing.md).
 
 ## What canonical means here
 

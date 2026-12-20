@@ -29,7 +29,7 @@ Manifests:
 
 Each plugin manifest sets `"skills": ["./"]` so the `SKILL.md` at the plugin root is loaded directly. The `name` field in the SKILL.md frontmatter determines the invocation name.
 
-Versioning: both plugin manifests now set `version` to `0.1.1`. Maintainers must increment the version when releasing changes; a new commit alone does not update a version-pinned installation. See [publishing.md](publishing.md) for release packaging and directory submissions.
+Both Claude manifests specify version `0.1.2`. Maintainers must increment the version with each release so installed plugins receive the update. See [publishing.md](publishing.md) for release packaging and directory submissions.
 
 ## Claude Code — project skills
 
@@ -88,6 +88,20 @@ Codex metadata lives in:
 - Per-plugin manifests: [`plugins/deep-documentation/.codex-plugin/plugin.json`](../plugins/deep-documentation/.codex-plugin/plugin.json) and [`plugins/truthful-coder/.codex-plugin/plugin.json`](../plugins/truthful-coder/.codex-plugin/plugin.json)
 
 Each Codex plugin manifest sets `"skills": "./skills/"`. The `skills/` entries are symlinks back to the canonical root skill folders, which keeps Codex's string-path manifest shape separate from Claude Code's `"skills": ["./"]` plugin shape.
+
+## Grok Build
+
+The [Grok terminal](https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-pager/docs/user-guide/09-plugins.md) can load the [local marketplace](../.grok-plugin/marketplace.json). From the root of a checkout you trust, add the catalog and install either or both plugins.
+
+```bash
+grok plugin marketplace add "$PWD"
+grok plugin install deep-documentation --trust
+grok plugin install truthful-coder --trust
+```
+
+The `--trust` flag authorizes the plugin to run. Inspect the source before using it. Open `/plugins` to check which plugins are enabled and `/skills` to check discovery.
+
+The [Grok Build editor](https://docs.grok.com/build/agents-window/reference/plugins) uses [a separate catalog](../.cursor-plugin/marketplace.json) in the same Git repository. Open **Customize** to manage available plugins. For a [team marketplace](https://docs.grok.com/build/agents-window/plugins), choose **Import from a repository** and enter the GitHub repository URL. See [publishing](publishing.md#grok-marketplace) for review prompts and distribution details. Neither skill needs separate credentials or a server.
 
 ## Codex — repository skills
 
@@ -221,6 +235,7 @@ git clone https://github.com/adamdroberts/agent-skills.git
 | Claude Code, one project only | Project skills via `--add-dir` or symlink |
 | Codex, multi-machine | Codex plugin marketplace |
 | Codex, one checkout only | `.agents/skills/` (already wired) |
+| Grok Build | [Grok marketplace and editor setup](#grok-build) |
 | Google Antigravity, one workspace | `.agents/skills/` (already wired) |
 | Google Antigravity, all workspaces | Copy into the global skill directory for the app / IDE or CLI |
 | Meta Muse Code, one project | `.agents/skills/` in a trusted workspace (already wired) |

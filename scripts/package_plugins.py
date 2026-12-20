@@ -48,20 +48,31 @@ def build(output_dir):
         codex = json.loads(
             (ROOT / "plugins" / name / ".codex-plugin/plugin.json").read_text()
         )
-        if claude["name"] != name or codex["name"] != name:
+        grok = json.loads(files[".grok-plugin/plugin.json"])
+        cursor = json.loads(files[".cursor-plugin/plugin.json"])
+        manifests = (claude, codex, grok, cursor)
+        if any(manifest["name"] != name for manifest in manifests):
             raise ValueError(f"Plugin identity does not match folder: {name}")
-        if claude["version"] != codex["version"]:
-            raise ValueError(f"Claude and Codex versions differ: {name}")
+        if len({manifest["version"] for manifest in manifests}) != 1:
+            raise ValueError(f"Plugin versions differ: {name}")
 
-        # Copy canonical bytes rather than archiving plugins/<name>/skills links.
-        claude_files = {**files, "LICENSE": (ROOT / "LICENSE").read_bytes()}
+        # Grok reads Git directly. Each ZIP should expose only its own manifest.
+        shared = {
+            path: content for path, content in files.items()
+            if not path.startswith((".claude-plugin/", ".grok-plugin/", ".cursor-plugin/"))
+        }
+        license_text = (ROOT / "LICENSE").read_bytes()
+        claude_files = {
+            **shared, "LICENSE": license_text,
+            ".claude-plugin/plugin.json": files[".claude-plugin/plugin.json"],
+        }
         codex_files = {
             f"skills/{name}/{path}": content
-            for path, content in files.items()
-            if not path.startswith(".claude-plugin/")
+            for path, content in shared.items()
         }
         codex_files[".codex-plugin/plugin.json"] = json_bytes(codex)
-        codex_files["LICENSE"] = (ROOT / "LICENSE").read_bytes()
+        codex_files["LICENSE"] = license_text
+        codex_files["PRIVACY.md"] = (ROOT / "PRIVACY.md").read_bytes()
 
         for manifest, bundle, icons in (
             (claude, claude_files, [claude["icon"]]),

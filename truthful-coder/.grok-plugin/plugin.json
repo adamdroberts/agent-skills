@@ -1,0 +1,15 @@
+{
+  "name": "truthful-coder",
+  "version": "0.1.2",
+  "description": "Guide coding agents to announce intended edits, track actual changes, and disclose every repository or environment change, including incidental edits.",
+  "author": {
+    "name": "Adam Roberts",
+    "url": "https://github.com/adamdroberts"
+  },
+  "homepage": "https://github.com/adamdroberts/agent-skills/tree/main/truthful-coder",
+  "repository": "https://github.com/adamdroberts/agent-skills",
+  "license": "MIT",
+  "skills": [
+    "./"
+  ]
+}

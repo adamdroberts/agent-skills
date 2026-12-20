@@ -1,0 +1,19 @@
+{
+  "name": "deep-documentation",
+  "version": "0.1.2",
+  "description": "Create and maintain repository documentation, API references, changelogs, and LLM-friendly indexes grounded in the project source.",
+  "author": {
+    "name": "Adam Roberts"
+  },
+  "homepage": "https://github.com/adamdroberts/agent-skills/tree/main/deep-documentation",
+  "repository": "https://github.com/adamdroberts/agent-skills",
+  "license": "MIT",
+  "keywords": [
+    "documentation",
+    "readme",
+    "api-reference",
+    "changelog",
+    "llms.txt"
+  ],
+  "logo": "assets/icon.png"
+}

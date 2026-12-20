@@ -1,0 +1,30 @@
+{
+  "name": "adamdroberts-skills",
+  "owner": {
+    "name": "Adam Roberts"
+  },
+  "plugins": [
+    {
+      "name": "deep-documentation",
+      "source": "./deep-documentation",
+      "description": "Create and maintain repository documentation, API references, changelogs, and LLM-friendly indexes grounded in the project source.",
+      "category": "development",
+      "homepage": "https://github.com/adamdroberts/agent-skills/tree/main/deep-documentation",
+      "keywords": [
+        "deep-documentation",
+        "deep documentation"
+      ]
+    },
+    {
+      "name": "truthful-coder",
+      "source": "./truthful-coder",
+      "description": "Guide coding agents to announce intended edits, track actual changes, and disclose every repository or environment change, including incidental edits.",
+      "category": "development",
+      "homepage": "https://github.com/adamdroberts/agent-skills/tree/main/truthful-coder",
+      "keywords": [
+        "truthful-coder",
+        "truthful coder"
+      ]
+    }
+  ]
+}

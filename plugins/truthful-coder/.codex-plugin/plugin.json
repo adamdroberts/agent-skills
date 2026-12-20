@@ -1,6 +1,6 @@
 {
   "name": "truthful-coder",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Guide coding agents to announce intended edits, track actual changes, and disclose every repository or environment change, including incidental edits.",
   "author": {
     "name": "Adam Roberts",
@@ -19,7 +19,7 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Truthful Coder",
-    "shortDescription": "Every coding change disclosed",
+    "shortDescription": "Explain coding changes",
     "longDescription": "For developers who want visibility into agent-driven changes. Announce intended edits, inspect actual changes, and disclose all repository and environment deltas, including incidental changes from commands and generated files. Uses the host agent's tools and repository access. This is behavioral guidance, not an enforcement mechanism, audit log, or guarantee that every change will be detected.",
     "developerName": "Adam Roberts",
     "category": "Developer Tools",
@@ -30,10 +30,11 @@
     ],
     "websiteURL": "https://github.com/adamdroberts/agent-skills/tree/main/truthful-coder",
     "defaultPrompt": [
-      "Make a small code change and disclose every delta."
+      "Before editing, tell me what you plan to change. Afterwards, compare the actual edits with your plan."
     ],
     "brandColor": "#0F766E",
     "supportURL": "https://github.com/adamdroberts/agent-skills/issues",
+    "privacyPolicyURL": "https://github.com/adamdroberts/agent-skills/blob/main/PRIVACY.md",
     "composerIcon": "./skills/truthful-coder/assets/icon.png",
     "logo": "./skills/truthful-coder/assets/icon.png"
   }

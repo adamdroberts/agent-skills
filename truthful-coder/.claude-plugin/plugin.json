@@ -1,7 +1,7 @@
 {
   "name": "truthful-coder",
   "displayName": "Truthful Coder",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Guide coding agents to announce intended edits, track actual changes, and disclose every repository or environment change, including incidental edits.",
   "homepage": "https://github.com/adamdroberts/agent-skills/tree/main/truthful-coder",
   "repository": "https://github.com/adamdroberts/agent-skills",

@@ -1,6 +1,6 @@
 {
   "name": "deep-documentation",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Create and maintain repository documentation, API references, changelogs, and LLM-friendly indexes grounded in the project source.",
   "author": {
     "name": "Adam Roberts",
@@ -19,7 +19,7 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Deep Documentation",
-    "shortDescription": "Repository docs that stay live",
+    "shortDescription": "Update repository docs",
     "longDescription": "For developers and maintainers who need comprehensive repository documentation. Inspect project sources and maintain READMEs, setup guides, API references, changelogs, llms.txt, llms-full.txt, and repository-local agent guidance together. Requires access to the relevant project files and the host agent's editing tools. This instruction-based skill does not supply a hosted documentation service; review generated documentation against the source.",
     "developerName": "Adam Roberts",
     "category": "Developer Tools",
@@ -30,10 +30,11 @@
     ],
     "websiteURL": "https://github.com/adamdroberts/agent-skills/tree/main/deep-documentation",
     "defaultPrompt": [
-      "Refresh the docs and LLM indexes for this repo."
+      "Check this project's README against the source. Update the setup steps and list anything you could not verify."
     ],
     "brandColor": "#2563EB",
     "supportURL": "https://github.com/adamdroberts/agent-skills/issues",
+    "privacyPolicyURL": "https://github.com/adamdroberts/agent-skills/blob/main/PRIVACY.md",
     "composerIcon": "./skills/deep-documentation/assets/icon.png",
     "logo": "./skills/deep-documentation/assets/icon.png"
   }

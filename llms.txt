@@ -15,10 +15,11 @@ Google Antigravity and Meta Muse Code use the existing `.agents/skills/` project
 
 - [README.md](README.md) — project overview, skill catalog, install snippets.
 - [docs/README.md](docs/README.md) — documentation index.
-- [docs/install.md](docs/install.md) — install paths for Claude Code (marketplace and project skills), Codex plugin marketplace, shared project skills for Codex / Antigravity / Muse Code, personal installs, Gemini CLI, and direct clone.
+- [docs/install.md](docs/install.md) — install paths for Claude Code (marketplace and project skills), Codex plugin marketplace, Grok Build, shared project skills for Codex / Antigravity / Muse Code, personal installs, Gemini CLI, and direct clone.
 - [docs/architecture.md](docs/architecture.md) — repo layout, canonical-folder + adapter pattern, Mermaid diagram of the distribution paths.
 - [docs/contributing.md](docs/contributing.md) — step-by-step guide to adding a new skill across all distribution channels.
-- [docs/publishing.md](docs/publishing.md) — Claude and OpenAI directory submission paths, metadata, icons, versioning, and upload archives.
+- [docs/publishing.md](docs/publishing.md) — Claude, OpenAI and Grok review steps, metadata, versioning and archive tests.
+- [PRIVACY.md](PRIVACY.md) — shared no-data policy for Deep Documentation and Truthful Coder.
 - [CHANGELOG.md](CHANGELOG.md) — append-only history.
 
 ## Manifests and adapters
@@ -26,6 +27,8 @@ Google Antigravity and Meta Muse Code use the existing `.agents/skills/` project
 - [.claude-plugin/marketplace.json](.claude-plugin/marketplace.json) — Claude Code marketplace catalog.
 - [deep-documentation/.claude-plugin/plugin.json](deep-documentation/.claude-plugin/plugin.json), [truthful-coder/.claude-plugin/plugin.json](truthful-coder/.claude-plugin/plugin.json) — per-plugin manifests.
 - [.agents/plugins/marketplace.json](.agents/plugins/marketplace.json), [plugins/deep-documentation/.codex-plugin/plugin.json](plugins/deep-documentation/.codex-plugin/plugin.json), [plugins/truthful-coder/.codex-plugin/plugin.json](plugins/truthful-coder/.codex-plugin/plugin.json) — Codex marketplace catalog and per-plugin manifests.
+- [.grok-plugin/marketplace.json](.grok-plugin/marketplace.json) and [.grok-plugin/plugin-index.json](.grok-plugin/plugin-index.json) — Grok terminal catalog and component preview.
+- [.cursor-plugin/marketplace.json](.cursor-plugin/marketplace.json) — Grok Build editor catalog for the canonical skill folders.
 - [.claude/skills/](.claude/skills/), [.agents/skills/](.agents/skills/) — symlink adapters for Claude Code project skills and shared Codex / Antigravity / Muse Code repository skills.
 - [.gemini/agents/](.gemini/agents/) — markdown wrapper adapters for Gemini CLI.
 - [.claude/README.md](.claude/README.md) — Claude Code-specific notes.

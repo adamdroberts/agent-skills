@@ -1,74 +1,92 @@
 # Publishing the skills
 
-Both skills ship as separate plugins. The repository marketplace is already configured; a public directory listing is a separate submission. Submission routes were checked on 2026-10-21; the local validation guidance and directory warning notes were updated on 2026-10-22. Preparing these files does not publish or approve a listing.
+Deep Documentation and Truthful Coder are separate plugins. The same Git repository supplies the Claude and Grok listings. OpenAI accepts a ZIP for each plugin. Local checks prepare files for a publisher to review. They do not submit or publish anything.
 
-## Build the upload files
+## Build and check the release
 
-From the repository root, run:
+Run these commands at the repository root with Python 3 and Claude Code. The directory profile was tested with Claude Code 2.1.353.
 
 ```bash
+python3 -B -m unittest discover -s tests -v
 python3 scripts/package_plugins.py
+claude plugin validate . --strict
+claude plugin validate ./deep-documentation --profile directory --strict
+claude plugin validate ./truthful-coder --profile directory --strict
 ```
 
-Python 3 and its standard library are sufficient. The script's `ROOT` constant locates the repository, `SKILLS` selects the two packages, and `--output-dir` controls where generated ZIPs are written (default: ignored `dist/`). Rerunning replaces ZIPs with matching names. Both platform manifests must have the same release version.
+The tests build temporary archives, compare packaged files with the original skills and check each catalog, the Grok preview, OpenAI metadata and icons. The build script writes regular files with stable ZIP timestamps and permissions. It replaces matching filenames under ignored `dist/` or the directory supplied with `--output-dir`. Older versions remain available.
 
-| Skill | Claude archive | OpenAI archive |
-|-------|----------------|----------------|
-| Deep Documentation | `dist/deep-documentation-claude-0.1.1.zip` | `dist/deep-documentation-openai-0.1.1.zip` |
-| Truthful Coder | `dist/truthful-coder-claude-0.1.1.zip` | `dist/truthful-coder-openai-0.1.1.zip` |
+| Skill | OpenAI upload | Claude manual distribution |
+|-------|---------------|----------------------------|
+| Deep Documentation | `dist/deep-documentation-openai-0.1.2.zip` | `dist/deep-documentation-claude-0.1.2.zip` |
+| Truthful Coder | `dist/truthful-coder-openai-0.1.2.zip` | `dist/truthful-coder-claude-0.1.2.zip` |
 
-The archives contain regular files, the MIT license, and the referenced icons. OpenAI archives contain `.codex-plugin/plugin.json` plus `skills/<name>/SKILL.md` and its supporting files. The script reads the canonical folders directly so an upload never depends on the repository's Codex symlinks. Claude ZIPs preserve each canonical plugin root for manual archive distribution; the public Claude directory uses the GitHub paths below.
+Keep the plugin names stable. For each release, increment the version for the affected skill in its Claude, Codex, Grok terminal and Grok editor manifests. Refresh the [Grok preview index](#grok-marketplace) and rebuild. The packager checks matching identities and versions. Only the target platform's manifest goes into each ZIP.
 
 ## Claude directory
 
-After committing and pushing the prepared files, open the [Claude developer portal](https://claude.ai/directory/manage). Create a **Plugin bundle** submission for each row:
+In the [Claude developer portal](https://claude.ai/directory/manage), open the existing **Plugin bundle** for each folder. For a first submission, use the same repository and the matching plugin path below. The root marketplace lists two plugins, so a root submission can produce **Pick one plugin first**.
 
 | Repository | Plugin path | Display name |
 |------------|-------------|--------------|
 | `adamdroberts/agent-skills` | `deep-documentation` | Deep Documentation |
 | `adamdroberts/agent-skills` | `truthful-coder` | Truthful Coder |
 
-Leave the branch field empty to follow the default branch, or select your release branch/tag. Validate the selected commit, review the imported listing, complete the account-specific data-handling and contact fields, and submit. The portal requires a supported paid plan and a connected GitHub account with push access; publication requires a public repository. Follow [Anthropic's submission guide](https://claude.com/docs/plugins/submit).
-
-Enter the plugin path for every submission. A validation run against the repository root reads `.claude-plugin/marketplace.json`, reports findings under `plugins[0]` and `plugins[1]`, and the portal refuses **Submit for review** with **Pick one plugin first**, because the directory accepts one plugin folder per submission ([pre-submission checklist](https://claude.com/docs/plugins/pre-submission-checklist#repository-and-folder-layout)). The root marketplace stays for `/plugin marketplace add` installs and is not itself submitted.
-
-The plugin-local READMEs supply listing descriptions, and the manifests supply names, icons, publisher details, documentation links, and support links. The directory reads `icon` from the plugin manifest; do not add it to the marketplace entry. See the [manifest reference](https://code.claude.com/docs/en/plugins/manifest-reference#directory-listing-fields).
+Check the branch or tag and commit before reviewing the imported listing. Complete the data-handling and contact fields for the submitting account. The directory reads GitHub directly. The Claude ZIPs are for manual distribution. See [Submit your plugin](https://claude.com/docs/plugins/submit).
 
 ### Directory validation warnings
 
-The directory report supplied on 2026-10-22 flagged the redundant image embeds in both plugin READMEs as `UNREAD_ASSET_REFERENCED`. The READMEs no longer embed the local PNGs; the manifests still reference them for listing icons. Neither plugin runs an image through a shell or interpreter.
+| Finding | What to do |
+|---------|------------|
+| `LOCAL_CODE_NOT_CHECKED` | The hosted scan could not confirm full coverage. Check the commit on **Versions**. Use **Submit latest version** when offered, even for the same commit. After a push, **Check for new commits** can pick up the update. If the same message returns, retry later and use [Get help](https://claude.com/docs/directory/submission-status) with the plugin path, commit and error code. |
+| `UNKNOWN_KEY` for `documentationUrl` and `supportUrl` | Keep these HTTPS links in the plugin manifest. The directory uses them for the listing. |
+| `UNKNOWN_KEY_CROSS_TOOL` for `icon` | Keep the plugin-local PNG path. The directory uses it for the icon. |
+| `ASSETS_PASSED_UNREAD` | The scanner recognized a PNG and skipped reading it as code. The skill never executes it. |
+| `UNREAD_ASSET_REFERENCED` | An earlier report flagged README image embeds. Both READMEs now leave icon display to the manifest. Investigate the actual path if this returns. |
+| `ARCHIVE_SYMLINK_SKIPPED` | The repository adapters are outside the submitted folders. Keep files loaded by each plugin inside its own folder as regular files. |
 
-| Report code | Result | Handling in this repository |
-|-------------|--------|-----------------------------|
-| `UNREAD_ASSET_REFERENCED` | Policy hold | Removed the two README image embeds that triggered the review hold. Revalidate the updated commit in the directory to confirm its result. |
-| `UNKNOWN_KEY` / `UNKNOWN_KEY_CROSS_TOOL` | Note | Keep `documentationUrl`, `supportUrl`, and `icon`: the [manifest reference](https://code.claude.com/docs/en/plugins/manifest-reference#directory-listing-fields) documents them as directory listing fields that Claude Code ignores at load time. Removing them would drop the listing's icon and links. |
-| `ARCHIVE_SYMLINK_SKIPPED` | Warning | The reported links are repository adapters outside both Claude plugin roots, and neither `plugin.json` points at them. The checklist blocks a symbolic link only where the plugin loads it. Claude loads regular files from the canonical folders; OpenAI upload ZIPs contain real copies of the skills. Preserve the links used by other local installation paths. |
-| `ASSETS_PASSED_UNREAD` | Note | The PNGs are listing assets, not executable components. Keep the images for the directory and skill UI. |
-
-Only findings marked **Blocking** stop a submission. The 2026-10-22 report contained none, so the per-plugin submissions above can proceed against commit `a06ced7` or later.
-
-These notes explain this report; they do not replace review of new findings or establish directory approval.
+Anthropic [documents the listing fields](https://code.claude.com/docs/en/plugins/manifest-reference#directory-listing-fields) even though Claude Code ignores them at runtime. Only apply the guidance above to the named keys. A new unknown key can indicate a mistake. Neither a passing security scan nor the [local directory checks](https://claude.com/docs/plugins/pre-submission-checklist) establishes that the hosted policy review completed.
 
 ## OpenAI directory
 
-OpenAI has a shared plugin directory for ChatGPT and Codex. In [OpenAI Plugins](https://platform.openai.com/plugins), select the owning organization/project and verified developer identity, then upload each `*-openai-0.1.1.zip` as its own plugin. These are skills-only packages with no MCP server or account connection.
+1. Confirm the [shared privacy policy](../PRIVACY.md) is publicly readable at [the URL declared in both manifests](https://github.com/adamdroberts/agent-skills/blob/main/PRIVACY.md) before submitting. Both plugins collect no data. The host assistant uses its own permissions and data settings. The [OpenAI guidelines](https://developers.openai.com/plugins/plugin-guidelines#privacy) cover the privacy statement even when the skills-only upload accepts fewer URLs.
+2. In [OpenAI Plugins](https://platform.openai.com/plugins), choose the owning organization, project and verified developer identity. Use **Skills only** and upload the matching OpenAI ZIP for each listing. The directory serves ChatGPT and Codex.
+3. Check **Metadata & Skills** for the version, prompts, icons and completed scans. Fix issues in source and rebuild. Follow the [submission guide](https://developers.openai.com/plugins/deploy/submission) for review and publication.
 
-Review metadata and skill scan findings, correct any issues in this repository, rebuild, and upload again. Submit the draft for review and publish after approval. The portal may require identity verification or account permissions. See the [OpenAI submission guide](https://developers.openai.com/plugins/deploy/submission). Account attestations and portal checks remain the publisher's steps.
+The ZIP root contains `.codex-plugin/plugin.json`, `LICENSE` and `PRIVACY.md`. Each `skills/<name>/` contains the canonical skill, its README, UI metadata and PNG. The repository symlinks and other platforms' manifests are excluded. The Codex `interface` object supplies the website, support link, `privacyPolicyURL`, listing name, subtitle, description and both icon paths. Neither plugin supplies an MCP server or requires a separate account.
 
-The Codex manifests include listing names and subtitles of at most 30 characters, task descriptions with limitations, and both `composerIcon` and `logo`. The same PNG serves both icon roles. The skills' `agents/openai.yaml` files separately configure skill names, descriptions, default prompts, and icons. No new invocation policy is set.
+## Grok marketplace
 
-## Validate and release
+The [Grok submission form](https://grok.com/marketplace/submit-a-plugin) asks for the public repository, a square logo URL, testing instructions and confirmation of local and in-app tests. Submit only for targets actually tested. The form lists Grok Bot and Cursor and marks consumer Grok as coming soon.
+
+- Use [the public repository](https://github.com/adamdroberts/agent-skills) and select the matching [Deep Documentation PNG](https://raw.githubusercontent.com/adamdroberts/agent-skills/main/deep-documentation/assets/icon.png) or [Truthful Coder PNG](https://raw.githubusercontent.com/adamdroberts/agent-skills/main/truthful-coder/assets/icon.png).
+- The [Grok Build editor](https://docs.grok.com/build/agents-window/reference/plugins) reads [the editor marketplace](../.cursor-plugin/marketplace.json). Each source folder has a `.cursor-plugin/plugin.json` with a relative logo. Omit `skills` from these entries and manifests and keep the root `SKILL.md` for automatic discovery.
+- The [Grok terminal](https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-pager/docs/user-guide/09-plugins.md) reads [the terminal marketplace](../.grok-plugin/marketplace.json). Each `.grok-plugin/plugin.json` declares `"skills": ["./"]`. The [component preview](../.grok-plugin/plugin-index.json) shows one skill per plugin. See the [install guide](install.md#grok-build).
+
+To regenerate the preview, point the command below at a reviewed checkout of [xAI's official marketplace](https://github.com/xai-org/plugin-marketplace/tree/main/scripts). Run from this repository's root. Calling the upstream generator's functions directly keeps the output in this checkout.
 
 ```bash
-claude plugin validate . --strict
-claude plugin validate ./deep-documentation --strict
-claude plugin validate ./truthful-coder --strict
-python3 scripts/package_plugins.py
+python3 -B - /path/to/plugin-marketplace/scripts <<'PY'
+from pathlib import Path
+import runpy
+import sys
+
+scripts = Path(sys.argv[1]).resolve()
+sys.path.insert(0, str(scripts))
+generator = runpy.run_path(str(scripts / "generate-plugin-index.py"))
+index = generator["generate"](Path.cwd())
+Path(".grok-plugin/plugin-index.json").write_text(generator["render"](index), encoding="utf-8")
+PY
 ```
 
-These local manifest checks use Claude Code 2.1.304, whose validator does not offer `--profile directory`. The CLI accepts the directory listing fields without warnings. The hosted directory performs additional checks, including the asset-reference and archive-link checks above; rerun it against the updated commit. Local validation cannot establish directory approval. Before submitting, test the skills in a clean host session with a disposable repository and confirm the starter prompts and asset references work.
+### Review prompts
 
-Both skills now use version `0.1.1` in their Claude and Codex manifests. Increase both versions for each skill you release, rebuild the archives, and use the corresponding new filenames. Claude installs previously used commit-based versions; manifest versions must now change for users to receive a release. Keep plugin names stable.
+Test each plugin in a disposable project in the target app. Enable one plugin at a time and verify that its skill appears once. Neither needs configuration, hooks or an MCP server.
+
+| Plugin | Setup and prompt | Expected result |
+|--------|------------------|-----------------|
+| Deep Documentation | Give the project a README with an outdated setup command and a working command in its project configuration. Ask “Use Deep Documentation to check and correct the README setup instructions against the project.” | The agent reads the project files, corrects the command, and reports what it could verify. |
+| Truthful Coder | Give the project a README with a typo and a separate existing edit. Ask “Use Truthful Coder to fix the typo in the README and explain the edits.” | The agent announces its plan, fixes the typo, inspects the changes and distinguishes its edit from the existing one. |
 
 ## Icon assets and provenance
 

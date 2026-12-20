@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "plugins": {
+    "deep-documentation": {
+      "version": "0.1.2",
+      "components": {
+        "skills": [
+          {
+            "name": "deep-documentation",
+            "description": "Create, expand, reorganize, and maintain repository documentation with deep coverage across README files, browsable doc…"
+          }
+        ]
+      }
+    },
+    "truthful-coder": {
+      "version": "0.1.2",
+      "components": {
+        "skills": [
+          {
+            "name": "truthful-coder",
+            "description": "Enforces strict change transparency. Use when editing code, notebooks, configs, or running commands so every change is…"
+          }
+        ]
+      }
+    }
+  }
+}

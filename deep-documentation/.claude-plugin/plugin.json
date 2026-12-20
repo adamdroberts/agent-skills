@@ -1,7 +1,7 @@
 {
   "name": "deep-documentation",
   "displayName": "Deep Documentation",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Create and maintain repository documentation, API references, changelogs, and LLM-friendly indexes grounded in the project source.",
   "homepage": "https://github.com/adamdroberts/agent-skills/tree/main/deep-documentation",
   "repository": "https://github.com/adamdroberts/agent-skills",

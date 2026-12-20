@@ -70,6 +70,8 @@ Create `plugins/my-skill/.codex-plugin/plugin.json`:
     "category": "Developer Tools",
     "capabilities": ["Interactive", "Read", "Write"],
     "websiteURL": "https://github.com/adamdroberts/agent-skills",
+    "supportURL": "https://github.com/adamdroberts/agent-skills/issues",
+    "privacyPolicyURL": "https://github.com/adamdroberts/agent-skills/blob/main/PRIVACY.md",
     "defaultPrompt": ["Use my-skill in this repository."],
     "brandColor": "#2563EB",
     "composerIcon": "./skills/my-skill/assets/icon.png",
@@ -94,6 +96,13 @@ Append the plugin to [`.agents/plugins/marketplace.json`](../.agents/plugins/mar
   "category": "Developer Tools"
 }
 ```
+
+### Grok Build
+
+Add the skill to both Grok catalogs. Follow the existing manifests for names, descriptions, publisher information and release version.
+
+- In [the terminal catalog](../.grok-plugin/marketplace.json), use `"./my-skill"` as the local source. Set `"skills": ["./"]` in `my-skill/.grok-plugin/plugin.json` and [regenerate the preview](publishing.md#grok-marketplace).
+- In [the editor catalog](../.cursor-plugin/marketplace.json), set `"source": "my-skill"`. In `my-skill/.cursor-plugin/plugin.json`, set `"logo": "assets/icon.png"`. Omit the `skills` field in the editor manifest and catalog entry so the editor discovers the root skill.
 
 ### Gemini CLI wrapper
 
@@ -174,7 +183,7 @@ claude plugin validate .
 
 Resolve any errors before continuing.
 
-For a public directory listing, add a plugin-local `README.md` with usage and limitations, an icon under `assets/`, and `agents/openai.yaml` for skill UI metadata. Keep Codex listing names and subtitles within 30 characters and use the same release version in both manifests. Add the new skill name to `SKILLS` in `scripts/package_plugins.py`, then follow [publishing.md](publishing.md) to validate and build upload archives. Put Claude directory-only fields such as `icon` in the plugin manifest, not the marketplace entry.
+For a public directory listing, add a plugin-local `README.md` with usage and limitations, an icon under `assets/`, and `agents/openai.yaml` for skill UI metadata. Keep Codex listing names and subtitles within 30 characters and use the same release version across all four plugin manifests. Check that the [privacy policy](../PRIVACY.md) covers the new skill and update it to reflect actual data handling before linking it. Add the new skill name to `SKILLS` in `scripts/package_plugins.py`, then follow [publishing.md](publishing.md) to validate and build upload archives. Put Claude directory-only fields such as `icon` in the plugin manifest, not the marketplace entry.
 
 ### Test locally
 
@@ -198,10 +207,11 @@ claude plugin marketplace remove adamdroberts-skills
 Final pre-commit checklist:
 
 - [ ] `SKILL.md` frontmatter has `name` (matching folder) and `description`.
-- [ ] All five adapters exist: `.claude/skills/<name>`, `.agents/skills/<name>` (shared by Codex, Antigravity, and Muse Code), `.gemini/agents/<name>.md`, `<name>/.claude-plugin/plugin.json`, and `plugins/<name>/.codex-plugin/plugin.json`.
+- [ ] The Grok terminal and editor manifests, catalogs and preview include the new skill.
+- [ ] The existing adapters are in place, including `.claude/skills/<name>`, `.agents/skills/<name>` (shared by Codex, Antigravity, and Muse Code), `.gemini/agents/<name>.md`, `<name>/.claude-plugin/plugin.json`, and `plugins/<name>/.codex-plugin/plugin.json`.
 - [ ] Project symlinks resolve to the canonical folders in a fresh checkout.
 - [ ] `.claude-plugin/marketplace.json` and `.agents/plugins/marketplace.json` list the plugin.
-- [ ] `claude plugin validate .` passes and the Codex plugin manifest is valid JSON.
+- [ ] `claude plugin validate ./my-skill --profile directory --strict` and `python3 -B -m unittest discover -s tests -v` pass.
 - [ ] README catalog table includes the new skill.
 - [ ] `llms.txt`, `llms-full.txt`, and `CHANGELOG.md` are updated.
 

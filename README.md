@@ -1,6 +1,6 @@
 # agent-skills
 
-A small collection of [Agent Skills](https://github.com/anthropics/skills) shipped through Claude Code, Codex, Gemini CLI, Google Antigravity, and Meta Muse Code from one canonical source. Each skill lives in its own root folder with `SKILL.md` as the source of truth; per-agent adapters point back at it so there is no drift across runtimes.
+A small collection of [Agent Skills](https://github.com/anthropics/skills) packaged for Claude Code, Codex, Grok Build, Gemini CLI, Google Antigravity, and Meta Muse Code from one canonical source. Each skill lives in its own root folder with `SKILL.md` as the source of truth; per-agent adapters point back at it so there is no drift across runtimes.
 
 ## Skills
 
@@ -19,7 +19,7 @@ The recommended path for Claude Code is the plugin marketplace:
 /plugin install truthful-coder@adamdroberts-skills
 ```
 
-The marketplace name is `adamdroberts-skills` (the literal `agent-skills` is reserved by Anthropic). Refresh the catalog with `/plugin marketplace update adamdroberts-skills`, then run `/plugin update <name>@adamdroberts-skills` for each installed plugin. Releases use explicit manifest versions, currently `0.1.1`.
+The marketplace name is `adamdroberts-skills` (the literal `agent-skills` is reserved by Anthropic). Refresh the catalog with `/plugin marketplace update adamdroberts-skills`, then run `/plugin update <name>@adamdroberts-skills` for each installed plugin. Releases use explicit manifest versions, currently `0.1.2`.
 
 Codex can also add this repository as a plugin marketplace:
 
@@ -28,6 +28,8 @@ codex plugin marketplace add adamdroberts/agent-skills
 ```
 
 Then use the Codex TUI Plugins panel to install `deep-documentation` or `truthful-coder`.
+
+For **Grok Build**, use the [local marketplace instructions](docs/install.md#grok-build) to load either plugin from this checkout.
 
 For **Antigravity** and **Muse Code**, clone this repository and open the checkout as your workspace. Both use the existing [`.agents/skills/`](.agents/skills/) adapters. In Muse Code, verify discovery from the checkout with:
 
@@ -39,7 +41,7 @@ For installs into another project, personal installs, Antigravity verification, 
 
 ## Publish
 
-Both skills include Claude directory metadata, Codex plugin listings, skill UI metadata, and PNG icons. Build upload archives with `python3 scripts/package_plugins.py`. The [publishing guide](docs/publishing.md) explains the separate Claude GitHub submissions and OpenAI ZIP uploads for its shared ChatGPT/Codex directory. Preparing these files does not publish a listing.
+Run `python3 scripts/package_plugins.py` to build the Claude and OpenAI ZIPs. The [publishing guide](docs/publishing.md) covers Claude's per-folder submissions, OpenAI's ZIP uploads and Grok's GitHub marketplace review. Both plugins share a [privacy policy](PRIVACY.md). They collect no data.
 
 ## Agent support
 
@@ -49,6 +51,7 @@ Both skills include Claude directory metadata, Codex plugin listings, skill UI m
 | Claude Code (project) | [.claude/skills/](.claude/skills/) | Symlinks to the canonical root skill folders. Loaded via `--add-dir` or copied into another project's `.claude/skills/`. |
 | Codex (plugin marketplace) | [.agents/plugins/marketplace.json](.agents/plugins/marketplace.json) + [plugins/](plugins/) | Codex-native plugin metadata; each plugin exposes a `skills/` symlink back to the canonical root folder. |
 | Codex (repository skills) | [.agents/skills/](.agents/skills/) | Symlinks to the canonical root skill folders. Codex discovers repository skills from `.agents/skills` and follows symlinks. |
+| Grok Build | [Terminal catalog](.grok-plugin/marketplace.json) and [editor catalog](.cursor-plugin/marketplace.json) | Each plugin loads its canonical root `SKILL.md`. |
 | Google Antigravity | [.agents/skills/](.agents/skills/) | Shared workspace skills for the app, CLI, and IDE. See the install guide for global locations and the legacy `.agent/skills/` path. |
 | Meta Muse Code | [.agents/skills/](.agents/skills/) | Shared project skills; the workspace must be trusted. Supports `muse skills` validation, discovery, and personal installs. |
 | Gemini CLI | [.gemini/agents/](.gemini/agents/) | Markdown wrappers (not symlinks) because Gemini does not natively load `SKILL.md`. The wrapper reads the canonical `SKILL.md` at runtime. |
@@ -65,4 +68,4 @@ Both skills include Claude directory metadata, Codex plugin listings, skill UI m
 
 ## Status
 
-Two skills across Claude Code, Codex, Gemini CLI, Google Antigravity, and Meta Muse Code. Antigravity and Muse Code reuse the existing shared skill adapters. New skills follow the contribution checklist in [docs/contributing.md](docs/contributing.md).
+Two skills packaged for Claude Code, Codex, Grok Build, Gemini CLI, Google Antigravity, and Meta Muse Code. Antigravity and Muse Code reuse the existing shared skill adapters. New skills follow the contribution checklist in [docs/contributing.md](docs/contributing.md).

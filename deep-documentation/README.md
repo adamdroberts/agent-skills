@@ -22,6 +22,14 @@ Use $deep-documentation to update the README, setup guide, and LLM indexes for t
 
 The agent needs access to the relevant repository and permission to edit its documentation. This is an instruction-based skill: it uses the host agent's available tools, and its output needs review. It does not supply a separate documentation engine, connector, or hosted service.
 
-## Source and support
+In Grok Build, enable the plugin for your project and try this prompt.
+
+```text
+Use Deep Documentation to compare the README with the project and update the setup instructions.
+```
+
+## Privacy and support
+
+This skill runs through your coding assistant and requires no separate account, credentials or service. It collects no data. See the [privacy policy](https://github.com/adamdroberts/agent-skills/blob/main/PRIVACY.md) for how your assistant and its tools handle project files.
 
 Read the [skill instructions](SKILL.md), [installation guide](https://github.com/adamdroberts/agent-skills/blob/main/docs/install.md), or [report an issue](https://github.com/adamdroberts/agent-skills/issues). Published by [Adam Roberts](https://github.com/adamdroberts) under the [MIT license](https://github.com/adamdroberts/agent-skills/blob/main/LICENSE).

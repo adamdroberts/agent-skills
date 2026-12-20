@@ -6,16 +6,17 @@ Concatenated copy of the canonical project documentation and skill content for L
 
 1. README.md
 2. CHANGELOG.md
-3. docs/README.md
-4. docs/install.md
-5. docs/architecture.md
-6. docs/contributing.md
-7. docs/publishing.md
-8. .claude/README.md
-9. deep-documentation/README.md
-10. truthful-coder/README.md
-11. deep-documentation/SKILL.md
-12. truthful-coder/SKILL.md
+3. PRIVACY.md
+4. docs/README.md
+5. docs/install.md
+6. docs/architecture.md
+7. docs/contributing.md
+8. docs/publishing.md
+9. .claude/README.md
+10. deep-documentation/README.md
+11. truthful-coder/README.md
+12. deep-documentation/SKILL.md
+13. truthful-coder/SKILL.md
 
 ---
 
@@ -23,7 +24,7 @@ Concatenated copy of the canonical project documentation and skill content for L
 
 # agent-skills
 
-A small collection of [Agent Skills](https://github.com/anthropics/skills) shipped through Claude Code, Codex, Gemini CLI, Google Antigravity, and Meta Muse Code from one canonical source. Each skill lives in its own root folder with `SKILL.md` as the source of truth; per-agent adapters point back at it so there is no drift across runtimes.
+A small collection of [Agent Skills](https://github.com/anthropics/skills) packaged for Claude Code, Codex, Grok Build, Gemini CLI, Google Antigravity, and Meta Muse Code from one canonical source. Each skill lives in its own root folder with `SKILL.md` as the source of truth; per-agent adapters point back at it so there is no drift across runtimes.
 
 ## Skills
 
@@ -42,7 +43,7 @@ The recommended path for Claude Code is the plugin marketplace:
 /plugin install truthful-coder@adamdroberts-skills
 ```
 
-The marketplace name is `adamdroberts-skills` (the literal `agent-skills` is reserved by Anthropic). Refresh the catalog with `/plugin marketplace update adamdroberts-skills`, then run `/plugin update <name>@adamdroberts-skills` for each installed plugin. Releases use explicit manifest versions, currently `0.1.1`.
+The marketplace name is `adamdroberts-skills` (the literal `agent-skills` is reserved by Anthropic). Refresh the catalog with `/plugin marketplace update adamdroberts-skills`, then run `/plugin update <name>@adamdroberts-skills` for each installed plugin. Releases use explicit manifest versions, currently `0.1.2`.
 
 Codex can also add this repository as a plugin marketplace:
 
@@ -51,6 +52,8 @@ codex plugin marketplace add adamdroberts/agent-skills
 ```
 
 Then use the Codex TUI Plugins panel to install `deep-documentation` or `truthful-coder`.
+
+For **Grok Build**, use the [local marketplace instructions](docs/install.md#grok-build) to load either plugin from this checkout.
 
 For **Antigravity** and **Muse Code**, clone this repository and open the checkout as your workspace. Both use the existing [`.agents/skills/`](.agents/skills/) adapters. In Muse Code, verify discovery from the checkout with:
 
@@ -62,7 +65,7 @@ For installs into another project, personal installs, Antigravity verification, 
 
 ## Publish
 
-Both skills include Claude directory metadata, Codex plugin listings, skill UI metadata, and PNG icons. Build upload archives with `python3 scripts/package_plugins.py`. The [publishing guide](docs/publishing.md) explains the separate Claude GitHub submissions and OpenAI ZIP uploads for its shared ChatGPT/Codex directory. Preparing these files does not publish a listing.
+Run `python3 scripts/package_plugins.py` to build the Claude and OpenAI ZIPs. The [publishing guide](docs/publishing.md) covers Claude's per-folder submissions, OpenAI's ZIP uploads and Grok's GitHub marketplace review. Both plugins share a [privacy policy](PRIVACY.md). They collect no data.
 
 ## Agent support
 
@@ -72,6 +75,7 @@ Both skills include Claude directory metadata, Codex plugin listings, skill UI m
 | Claude Code (project) | [.claude/skills/](.claude/skills/) | Symlinks to the canonical root skill folders. Loaded via `--add-dir` or copied into another project's `.claude/skills/`. |
 | Codex (plugin marketplace) | [.agents/plugins/marketplace.json](.agents/plugins/marketplace.json) + [plugins/](plugins/) | Codex-native plugin metadata; each plugin exposes a `skills/` symlink back to the canonical root folder. |
 | Codex (repository skills) | [.agents/skills/](.agents/skills/) | Symlinks to the canonical root skill folders. Codex discovers repository skills from `.agents/skills` and follows symlinks. |
+| Grok Build | [Terminal catalog](.grok-plugin/marketplace.json) and [editor catalog](.cursor-plugin/marketplace.json) | Each plugin loads its canonical root `SKILL.md`. |
 | Google Antigravity | [.agents/skills/](.agents/skills/) | Shared workspace skills for the app, CLI, and IDE. See the install guide for global locations and the legacy `.agent/skills/` path. |
 | Meta Muse Code | [.agents/skills/](.agents/skills/) | Shared project skills; the workspace must be trusted. Supports `muse skills` validation, discovery, and personal installs. |
 | Gemini CLI | [.gemini/agents/](.gemini/agents/) | Markdown wrappers (not symlinks) because Gemini does not natively load `SKILL.md`. The wrapper reads the canonical `SKILL.md` at runtime. |
@@ -88,7 +92,7 @@ Both skills include Claude directory metadata, Codex plugin listings, skill UI m
 
 ## Status
 
-Two skills across Claude Code, Codex, Gemini CLI, Google Antigravity, and Meta Muse Code. Antigravity and Muse Code reuse the existing shared skill adapters. New skills follow the contribution checklist in [docs/contributing.md](docs/contributing.md).
+Two skills packaged for Claude Code, Codex, Grok Build, Gemini CLI, Google Antigravity, and Meta Muse Code. Antigravity and Muse Code reuse the existing shared skill adapters. New skills follow the contribution checklist in [docs/contributing.md](docs/contributing.md).
 
 ---
 
@@ -98,6 +102,15 @@ Two skills across Claude Code, Codex, Gemini CLI, Google Antigravity, and Meta M
 
 Append-only history of this repository. Entries are grouped by date.
 
+## 2026-12-20
+
+### Prepared Deep Documentation and Truthful Coder 0.1.2
+
+- Added the [no-data policy](PRIVACY.md) to both OpenAI packages and linked it from the listings. Updated subtitles and prompts to describe the tasks each skill guides.
+- Added Grok terminal and editor catalogs, per-plugin metadata and the generated skill preview. Both read the original skill files. The packager checks version consistency and excludes Grok metadata from Claude and OpenAI ZIPs.
+- Documented how to retry Claude's `LOCAL_CODE_NOT_CHECKED` and why the supported icon and listing links remain. See the [publishing guide](docs/publishing.md).
+- Verified both source and packaged Claude manifests with strict directory checks, and checked Codex discovery from source and unpacked ZIPs. The Grok catalog and editor template validators passed. Hosted reviews and in-app Grok testing remain with the publisher.
+
 ## 2026-10-22
 
 ### Fixed — directory README asset references
@@ -105,6 +118,11 @@ Append-only history of this repository. Entries are grouped by date.
 - Removed redundant local icon embeds from both plugin READMEs to address the reported `UNREAD_ASSET_REFERENCED` review hold. Listing icons remain declared in the manifests; no code executes the PNGs.
 - Preserved supported directory listing fields and repository adapter symlinks, and documented why their informational warnings do not require removal. Corrected the local validation commands to match the installed Claude Code CLI.
 - Synchronized the publishing guide and LLM bundle with the Claude listing correction. Hosted directory validation and approval remain separate publisher steps.
+
+### Changed — directory submission guidance
+
+- Rechecked both Claude manifests against the current manifest reference and pre-submission checklist: `icon`, `documentationUrl`, and `supportUrl` are documented listing fields, the adapter symlinks sit outside both plugin folders, and `claude plugin validate --strict` passes for both plugins. No manifest change was needed.
+- Documented in [docs/publishing.md](docs/publishing.md) that validating the repository root reports `plugins[0]`/`plugins[1]` findings and that the portal refuses a root submission with **Pick one plugin first**; each plugin folder is submitted on its own. Added the official result level for each report code.
 
 ## 2026-10-21
 
@@ -170,6 +188,28 @@ Append-only history of this repository. Entries are grouped by date.
 
 ---
 
+# PRIVACY.md
+
+# Privacy policy for Deep Documentation and Truthful Coder
+
+Adam Roberts publishes these two plugins as instructions for your coding assistant.
+
+## Data collection and retention
+
+Neither plugin collects personal data, sends data to the publisher or third parties, or stores data. There are no data recipients, processing purposes or retention periods for plugin-collected data. The plugins have no telemetry, accounts, background services or network connections of their own.
+
+## Your assistant and your files
+
+When you use a skill, your assistant may read project files, inspect changes, run commands or edit files using the permissions you grant. Your assistant and any tools you enable handle that information under their own policies and settings. Changes to your project remain there until you change or remove them.
+
+## Your controls
+
+Choose which projects and tools your assistant can access. You can disable or uninstall either plugin at any time. Use your assistant's settings to manage its history and data retention. The publisher holds no plugin data to export or delete.
+
+For questions, use the [project's issue tracker](https://github.com/adamdroberts/agent-skills/issues). Issues are public. Please leave out private code, credentials and personal information.
+
+---
+
 # docs/README.md
 
 # Documentation
@@ -182,16 +222,17 @@ The canonical skill content lives in the root-level skill folders (`deep-documen
 
 | Page | Covers |
 |------|--------|
-| [install.md](docs/install.md) | All ways to install or load these skills: Claude Code plugin marketplace, Claude Code project skills, Codex plugin marketplace, shared repository skills for Codex, Antigravity, and Muse Code, Gemini CLI, and direct clone. Includes personal installs and discovery checks. |
+| [install.md](docs/install.md) | All ways to install or load these skills: Claude Code plugin marketplace, Claude Code project skills, Codex plugin marketplace, Grok Build, shared repository skills for Codex, Antigravity, and Muse Code, Gemini CLI, and direct clone. Includes personal installs and discovery checks. |
 | [architecture.md](docs/architecture.md) | Repo layout, the canonical-folder + adapter pattern, the symlink/wrapper strategy per agent, and a Mermaid diagram of how the distribution paths share one source of truth. |
 | [contributing.md](docs/contributing.md) | Step-by-step guide for adding a new skill: root folder, `SKILL.md` frontmatter, multi-agent wiring, plugin manifest, and marketplace entry. |
-| [publishing.md](docs/publishing.md) | Claude and OpenAI directory submissions, icon assets, listing metadata, and self-contained upload archives. |
+| [publishing.md](docs/publishing.md) | Claude, OpenAI and Grok submissions, icons, metadata and archive checks. |
 
 ## Top-level artifacts
 
 | File | Purpose |
 |------|---------|
 | [../README.md](README.md) | Project overview, skill catalog, and short install snippets. |
+| [../PRIVACY.md](PRIVACY.md) | What the two plugins collect and how to control your assistant's access. |
 | [../CHANGELOG.md](CHANGELOG.md) | Append-only history of changes to the skills, distribution layout, and marketplace. |
 | [../llms.txt](llms.txt) | Concise LLM-oriented index pointing at the documentation set. |
 | [../llms-full.txt](llms-full.txt) | Single-file bundle of the canonical docs and skill content for ingestion. |
@@ -206,6 +247,8 @@ The canonical skill content lives in the root-level skill folders (`deep-documen
 | [../.claude-plugin/marketplace.json](.claude-plugin/marketplace.json) | Claude Code marketplace manifest (`adamdroberts-skills`). |
 | [../deep-documentation/.claude-plugin/plugin.json](deep-documentation/.claude-plugin/plugin.json) | Plugin manifest for `deep-documentation`. |
 | [../truthful-coder/.claude-plugin/plugin.json](truthful-coder/.claude-plugin/plugin.json) | Plugin manifest for `truthful-coder`. |
+| [../.grok-plugin/marketplace.json](.grok-plugin/marketplace.json) | Grok terminal catalog and [generated component index](.grok-plugin/plugin-index.json). |
+| [../.cursor-plugin/marketplace.json](.cursor-plugin/marketplace.json) | Grok Build editor catalog. |
 | [../.agents/plugins/marketplace.json](.agents/plugins/marketplace.json) | Codex marketplace manifest (`adamdroberts-skills`). |
 | [../plugins/deep-documentation/.codex-plugin/plugin.json](plugins/deep-documentation/.codex-plugin/plugin.json) | Codex plugin manifest for `deep-documentation`. |
 | [../plugins/truthful-coder/.codex-plugin/plugin.json](plugins/truthful-coder/.codex-plugin/plugin.json) | Codex plugin manifest for `truthful-coder`. |
@@ -245,7 +288,7 @@ Manifests:
 
 Each plugin manifest sets `"skills": ["./"]` so the `SKILL.md` at the plugin root is loaded directly. The `name` field in the SKILL.md frontmatter determines the invocation name.
 
-Versioning: both plugin manifests now set `version` to `0.1.1`. Maintainers must increment the version when releasing changes; a new commit alone does not update a version-pinned installation. See [publishing.md](docs/publishing.md) for release packaging and directory submissions.
+Both Claude manifests specify version `0.1.2`. Maintainers must increment the version with each release so installed plugins receive the update. See [publishing.md](docs/publishing.md) for release packaging and directory submissions.
 
 ## Claude Code — project skills
 
@@ -304,6 +347,20 @@ Codex metadata lives in:
 - Per-plugin manifests: [`plugins/deep-documentation/.codex-plugin/plugin.json`](plugins/deep-documentation/.codex-plugin/plugin.json) and [`plugins/truthful-coder/.codex-plugin/plugin.json`](plugins/truthful-coder/.codex-plugin/plugin.json)
 
 Each Codex plugin manifest sets `"skills": "./skills/"`. The `skills/` entries are symlinks back to the canonical root skill folders, which keeps Codex's string-path manifest shape separate from Claude Code's `"skills": ["./"]` plugin shape.
+
+## Grok Build
+
+The [Grok terminal](https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-pager/docs/user-guide/09-plugins.md) can load the [local marketplace](.grok-plugin/marketplace.json). From the root of a checkout you trust, add the catalog and install either or both plugins.
+
+```bash
+grok plugin marketplace add "$PWD"
+grok plugin install deep-documentation --trust
+grok plugin install truthful-coder --trust
+```
+
+The `--trust` flag authorizes the plugin to run. Inspect the source before using it. Open `/plugins` to check which plugins are enabled and `/skills` to check discovery.
+
+The [Grok Build editor](https://docs.grok.com/build/agents-window/reference/plugins) uses [a separate catalog](.cursor-plugin/marketplace.json) in the same Git repository. Open **Customize** to manage available plugins. For a [team marketplace](https://docs.grok.com/build/agents-window/plugins), choose **Import from a repository** and enter the GitHub repository URL. See [publishing](docs/publishing.md#grok-marketplace) for review prompts and distribution details. Neither skill needs separate credentials or a server.
 
 ## Codex — repository skills
 
@@ -437,6 +494,7 @@ git clone https://github.com/adamdroberts/agent-skills.git
 | Claude Code, one project only | Project skills via `--add-dir` or symlink |
 | Codex, multi-machine | Codex plugin marketplace |
 | Codex, one checkout only | `.agents/skills/` (already wired) |
+| Grok Build | [Grok marketplace and editor setup](docs/install.md#grok-build) |
 | Google Antigravity, one workspace | `.agents/skills/` (already wired) |
 | Google Antigravity, all workspaces | Copy into the global skill directory for the app / IDE or CLI |
 | Meta Muse Code, one project | `.agents/skills/` in a trusted workspace (already wired) |
@@ -458,6 +516,7 @@ The repo follows a **canonical-folder + adapter** pattern so every supported age
 agent-skills/
 ├── README.md                           project overview + skill catalog
 ├── CHANGELOG.md                        append-only history
+├── PRIVACY.md                          shared no-data policy
 ├── LICENSE
 ├── llms.txt                            concise LLM index
 ├── llms-full.txt                       bundled docs for ingestion
@@ -474,14 +533,24 @@ agent-skills/
 │   ├── README.md                       directory listing and usage
 │   ├── agents/openai.yaml              skill UI metadata
 │   ├── assets/icon.png                 shared marketplace icon
-│   └── .claude-plugin/plugin.json      Claude Code plugin manifest
+│   ├── .claude-plugin/plugin.json      Claude Code plugin manifest
+│   ├── .grok-plugin/plugin.json        Grok terminal manifest
+│   └── .cursor-plugin/plugin.json      Grok Build editor manifest
 │
 ├── truthful-coder/                     ← canonical skill folder
 │   ├── SKILL.md                        ← source of truth
 │   ├── README.md                       directory listing and usage
 │   ├── agents/openai.yaml              skill UI metadata
 │   ├── assets/icon.png                 shared marketplace icon
-│   └── .claude-plugin/plugin.json      Claude Code plugin manifest
+│   ├── .claude-plugin/plugin.json      Claude Code plugin manifest
+│   ├── .grok-plugin/plugin.json        Grok terminal manifest
+│   └── .cursor-plugin/plugin.json      Grok Build editor manifest
+│
+├── .grok-plugin/
+│   ├── marketplace.json                Grok terminal catalog
+│   └── plugin-index.json               generated preview of plugin components
+├── .cursor-plugin/
+│   └── marketplace.json                Grok Build editor catalog
 │
 ├── .claude-plugin/
 │   └── marketplace.json                marketplace catalog (`adamdroberts-skills`)
@@ -507,6 +576,7 @@ agent-skills/
 │       ├── .codex-plugin/plugin.json
 │       └── skills/truthful-coder -> ../../../truthful-coder
 │
+├── tests/test_plugins.py               catalog and ZIP checks
 ├── scripts/package_plugins.py          builds regular-file upload ZIPs
 ├── dist/                               generated ZIPs (gitignored)
 │
@@ -549,6 +619,11 @@ flowchart LR
         CDXP["plugins/&lt;name&gt;/.codex-plugin/<br/>plugin.json<br/>skills: './skills/'"]
     end
 
+    subgraph Grok["Grok Build"]
+        CLI[".grok-plugin/ terminal catalog"]
+        Editor[".cursor-plugin/ editor catalog"]
+    end
+
     subgraph Gemini["Gemini CLI"]
         GEM[".gemini/agents/&lt;name&gt;.md<br/>(wrapper, reads SKILL.md)"]
     end
@@ -563,6 +638,10 @@ flowchart LR
     DD --> CDXP
     TC --> CDXP
     CDXP --> CDXM
+    DD --> CLI
+    TC --> CLI
+    DD --> Editor
+    TC --> Editor
     DD -.reads at runtime.-> GEM
     TC -.reads at runtime.-> GEM
 ```
@@ -575,6 +654,7 @@ flowchart LR
 | Claude Code (marketplace) | Plugin manifests | The marketplace catalog references each canonical folder as a plugin source. Each plugin's `plugin.json` sets `"skills": ["./"]` so the SKILL.md at the plugin root is loaded directly, with the skill name coming from the SKILL.md frontmatter. |
 | Codex (plugin marketplace) | Codex plugin manifests | Codex reads `.agents/plugins/marketplace.json` and per-plugin `.codex-plugin/plugin.json` manifests. Its `skills` field is a string path, so each Codex plugin root exposes `./skills/` as a symlink back to the canonical folder. |
 | Codex (repository skills) | Symlink | Codex discovers skills under `.agents/skills/` and follows symlinks. |
+| Grok Build | Two manifests per skill | The terminal reads `.grok-plugin/plugin.json` with an explicit root skill path. The editor reads `.cursor-plugin/plugin.json` and discovers the root skill automatically. |
 | Google Antigravity | Shared symlink | The app, CLI, and IDE use `.agents/skills/` for workspace skills. The existing canonical-folder links provide this layout; copies can be used where symlinks are unavailable. |
 | Meta Muse Code | Shared symlink | Muse Code discovers `.agents/skills/` in trusted workspaces. Local discovery was verified with Muse Code 1.4.7. Personal installs can copy the canonical folder with `muse skills install`. |
 | Gemini CLI | Markdown wrapper | Gemini does not natively load `SKILL.md` files, so the wrapper is a Gemini agent that locates and reads the canonical `SKILL.md` at runtime and treats it as authoritative. |
@@ -596,13 +676,13 @@ Codex plugin metadata is separate because Codex uses a different manifest shape.
 
 ## Versioning
 
-Both Claude and Codex plugin manifests use version `0.1.1`. Increment both manifests for a skill when releasing changed skill content, metadata, or assets. The Claude marketplace catalog omits duplicate version fields so the per-plugin manifest remains authoritative. Earlier Claude releases omitted versions and used the git commit SHA; versioned releases require an explicit bump for users to receive updates.
+Each plugin uses version `0.1.2` across Claude, Codex and the two Grok formats. Increment all four manifests for a skill when releasing changed skill content, metadata or assets. Regenerate [Grok's component index](docs/publishing.md#grok-marketplace) with the new version. The Claude marketplace catalog omits duplicate version fields so the per-plugin manifest remains authoritative. Earlier Claude releases omitted versions and used the git commit SHA; versioned releases require an explicit bump for users to receive updates.
 
 ## Directory upload packages
 
 Claude directory submissions point directly at the canonical skill folders, which contain regular files and their own README, manifest, and icon. Codex plugin and skill UI metadata reference the same canonical PNG image. The repository's existing Codex adapters continue to use symlinks during development.
 
-`scripts/package_plugins.py` builds one Claude ZIP and one OpenAI ZIP per skill into ignored `dist/`. It reads the canonical files directly, embeds the repository license, and writes regular ZIP entries with stable timestamps and permissions. OpenAI archives put the skill under `skills/<name>/` and the Codex manifest at `.codex-plugin/plugin.json`; no symlink or external checkout is needed after extraction. See [publishing.md](docs/publishing.md).
+`scripts/package_plugins.py` builds one Claude ZIP and one OpenAI ZIP per skill into ignored `dist/`. It reads the canonical files directly, embeds the repository license, and writes regular ZIP entries with stable timestamps and permissions. OpenAI archives include `PRIVACY.md`, the skill under `skills/<name>/` and the Codex manifest at `.codex-plugin/plugin.json`. Both ZIP formats omit the Grok manifests. Grok reads the repository directly. See [publishing.md](docs/publishing.md).
 
 ## What canonical means here
 
@@ -684,6 +764,8 @@ Create `plugins/my-skill/.codex-plugin/plugin.json`:
     "category": "Developer Tools",
     "capabilities": ["Interactive", "Read", "Write"],
     "websiteURL": "https://github.com/adamdroberts/agent-skills",
+    "supportURL": "https://github.com/adamdroberts/agent-skills/issues",
+    "privacyPolicyURL": "https://github.com/adamdroberts/agent-skills/blob/main/PRIVACY.md",
     "defaultPrompt": ["Use my-skill in this repository."],
     "brandColor": "#2563EB",
     "composerIcon": "./skills/my-skill/assets/icon.png",
@@ -708,6 +790,13 @@ Append the plugin to [`.agents/plugins/marketplace.json`](.agents/plugins/market
   "category": "Developer Tools"
 }
 ```
+
+### Grok Build
+
+Add the skill to both Grok catalogs. Follow the existing manifests for names, descriptions, publisher information and release version.
+
+- In [the terminal catalog](.grok-plugin/marketplace.json), use `"./my-skill"` as the local source. Set `"skills": ["./"]` in `my-skill/.grok-plugin/plugin.json` and [regenerate the preview](docs/publishing.md#grok-marketplace).
+- In [the editor catalog](.cursor-plugin/marketplace.json), set `"source": "my-skill"`. In `my-skill/.cursor-plugin/plugin.json`, set `"logo": "assets/icon.png"`. Omit the `skills` field in the editor manifest and catalog entry so the editor discovers the root skill.
 
 ### Gemini CLI wrapper
 
@@ -788,7 +877,7 @@ claude plugin validate .
 
 Resolve any errors before continuing.
 
-For a public directory listing, add a plugin-local `README.md` with usage and limitations, an icon under `assets/`, and `agents/openai.yaml` for skill UI metadata. Keep Codex listing names and subtitles within 30 characters and use the same release version in both manifests. Add the new skill name to `SKILLS` in `scripts/package_plugins.py`, then follow [publishing.md](docs/publishing.md) to validate and build upload archives. Put Claude directory-only fields such as `icon` in the plugin manifest, not the marketplace entry.
+For a public directory listing, add a plugin-local `README.md` with usage and limitations, an icon under `assets/`, and `agents/openai.yaml` for skill UI metadata. Keep Codex listing names and subtitles within 30 characters and use the same release version across all four plugin manifests. Check that the [privacy policy](PRIVACY.md) covers the new skill and update it to reflect actual data handling before linking it. Add the new skill name to `SKILLS` in `scripts/package_plugins.py`, then follow [publishing.md](docs/publishing.md) to validate and build upload archives. Put Claude directory-only fields such as `icon` in the plugin manifest, not the marketplace entry.
 
 ### Test locally
 
@@ -812,10 +901,11 @@ claude plugin marketplace remove adamdroberts-skills
 Final pre-commit checklist:
 
 - [ ] `SKILL.md` frontmatter has `name` (matching folder) and `description`.
-- [ ] All five adapters exist: `.claude/skills/<name>`, `.agents/skills/<name>` (shared by Codex, Antigravity, and Muse Code), `.gemini/agents/<name>.md`, `<name>/.claude-plugin/plugin.json`, and `plugins/<name>/.codex-plugin/plugin.json`.
+- [ ] The Grok terminal and editor manifests, catalogs and preview include the new skill.
+- [ ] The existing adapters are in place, including `.claude/skills/<name>`, `.agents/skills/<name>` (shared by Codex, Antigravity, and Muse Code), `.gemini/agents/<name>.md`, `<name>/.claude-plugin/plugin.json`, and `plugins/<name>/.codex-plugin/plugin.json`.
 - [ ] Project symlinks resolve to the canonical folders in a fresh checkout.
 - [ ] `.claude-plugin/marketplace.json` and `.agents/plugins/marketplace.json` list the plugin.
-- [ ] `claude plugin validate .` passes and the Codex plugin manifest is valid JSON.
+- [ ] `claude plugin validate ./my-skill --profile directory --strict` and `python3 -B -m unittest discover -s tests -v` pass.
 - [ ] README catalog table includes the new skill.
 - [ ] `llms.txt`, `llms-full.txt`, and `CHANGELOG.md` are updated.
 
@@ -837,75 +927,93 @@ Commit, push, and the skill is installable remotely on the next `/plugin marketp
 
 # Publishing the skills
 
-Both skills ship as separate plugins. The repository marketplace is already configured; a public directory listing is a separate submission. Submission routes were checked on 2026-10-21; the local validation guidance and directory warning notes were updated on 2026-10-22. Preparing these files does not publish or approve a listing.
+Deep Documentation and Truthful Coder are separate plugins. The same Git repository supplies the Claude and Grok listings. OpenAI accepts a ZIP for each plugin. Local checks prepare files for a publisher to review. They do not submit or publish anything.
 
-## Build the upload files
+## Build and check the release
 
-From the repository root, run:
+Run these commands at the repository root with Python 3 and Claude Code. The directory profile was tested with Claude Code 2.1.353.
 
 ```bash
+python3 -B -m unittest discover -s tests -v
 python3 scripts/package_plugins.py
+claude plugin validate . --strict
+claude plugin validate ./deep-documentation --profile directory --strict
+claude plugin validate ./truthful-coder --profile directory --strict
 ```
 
-Python 3 and its standard library are sufficient. The script's `ROOT` constant locates the repository, `SKILLS` selects the two packages, and `--output-dir` controls where generated ZIPs are written (default: ignored `dist/`). Rerunning replaces ZIPs with matching names. Both platform manifests must have the same release version.
+The tests build temporary archives, compare packaged files with the original skills and check each catalog, the Grok preview, OpenAI metadata and icons. The build script writes regular files with stable ZIP timestamps and permissions. It replaces matching filenames under ignored `dist/` or the directory supplied with `--output-dir`. Older versions remain available.
 
-| Skill | Claude archive | OpenAI archive |
-|-------|----------------|----------------|
-| Deep Documentation | `dist/deep-documentation-claude-0.1.1.zip` | `dist/deep-documentation-openai-0.1.1.zip` |
-| Truthful Coder | `dist/truthful-coder-claude-0.1.1.zip` | `dist/truthful-coder-openai-0.1.1.zip` |
+| Skill | OpenAI upload | Claude manual distribution |
+|-------|---------------|----------------------------|
+| Deep Documentation | `dist/deep-documentation-openai-0.1.2.zip` | `dist/deep-documentation-claude-0.1.2.zip` |
+| Truthful Coder | `dist/truthful-coder-openai-0.1.2.zip` | `dist/truthful-coder-claude-0.1.2.zip` |
 
-The archives contain regular files, the MIT license, and the referenced icons. OpenAI archives contain `.codex-plugin/plugin.json` plus `skills/<name>/SKILL.md` and its supporting files. The script reads the canonical folders directly so an upload never depends on the repository's Codex symlinks. Claude ZIPs preserve each canonical plugin root for manual archive distribution; the public Claude directory uses the GitHub paths below.
+Keep the plugin names stable. For each release, increment the version for the affected skill in its Claude, Codex, Grok terminal and Grok editor manifests. Refresh the [Grok preview index](docs/publishing.md#grok-marketplace) and rebuild. The packager checks matching identities and versions. Only the target platform's manifest goes into each ZIP.
 
 ## Claude directory
 
-After committing and pushing the prepared files, open the [Claude developer portal](https://claude.ai/directory/manage). Create a **Plugin bundle** submission for each row:
+In the [Claude developer portal](https://claude.ai/directory/manage), open the existing **Plugin bundle** for each folder. For a first submission, use the same repository and the matching plugin path below. The root marketplace lists two plugins, so a root submission can produce **Pick one plugin first**.
 
 | Repository | Plugin path | Display name |
 |------------|-------------|--------------|
 | `adamdroberts/agent-skills` | `deep-documentation` | Deep Documentation |
 | `adamdroberts/agent-skills` | `truthful-coder` | Truthful Coder |
 
-Leave the branch field empty to follow the default branch, or select your release branch/tag. Validate the selected commit, review the imported listing, complete the account-specific data-handling and contact fields, and submit. The portal requires a supported paid plan and a connected GitHub account with push access; publication requires a public repository. Follow [Anthropic's submission guide](https://claude.com/docs/plugins/submit).
-
-Enter the plugin path for every submission. A validation run against the repository root reads `.claude-plugin/marketplace.json`, reports findings under `plugins[0]` and `plugins[1]`, and the portal refuses **Submit for review** with **Pick one plugin first**, because the directory accepts one plugin folder per submission ([pre-submission checklist](https://claude.com/docs/plugins/pre-submission-checklist#repository-and-folder-layout)). The root marketplace stays for `/plugin marketplace add` installs and is not itself submitted.
-
-The plugin-local READMEs supply listing descriptions, and the manifests supply names, icons, publisher details, documentation links, and support links. The directory reads `icon` from the plugin manifest; do not add it to the marketplace entry. See the [manifest reference](https://code.claude.com/docs/en/plugins/manifest-reference#directory-listing-fields).
+Check the branch or tag and commit before reviewing the imported listing. Complete the data-handling and contact fields for the submitting account. The directory reads GitHub directly. The Claude ZIPs are for manual distribution. See [Submit your plugin](https://claude.com/docs/plugins/submit).
 
 ### Directory validation warnings
 
-The directory report supplied on 2026-10-22 flagged the redundant image embeds in both plugin READMEs as `UNREAD_ASSET_REFERENCED`. The READMEs no longer embed the local PNGs; the manifests still reference them for listing icons. Neither plugin runs an image through a shell or interpreter.
+| Finding | What to do |
+|---------|------------|
+| `LOCAL_CODE_NOT_CHECKED` | The hosted scan could not confirm full coverage. Check the commit on **Versions**. Use **Submit latest version** when offered, even for the same commit. After a push, **Check for new commits** can pick up the update. If the same message returns, retry later and use [Get help](https://claude.com/docs/directory/submission-status) with the plugin path, commit and error code. |
+| `UNKNOWN_KEY` for `documentationUrl` and `supportUrl` | Keep these HTTPS links in the plugin manifest. The directory uses them for the listing. |
+| `UNKNOWN_KEY_CROSS_TOOL` for `icon` | Keep the plugin-local PNG path. The directory uses it for the icon. |
+| `ASSETS_PASSED_UNREAD` | The scanner recognized a PNG and skipped reading it as code. The skill never executes it. |
+| `UNREAD_ASSET_REFERENCED` | An earlier report flagged README image embeds. Both READMEs now leave icon display to the manifest. Investigate the actual path if this returns. |
+| `ARCHIVE_SYMLINK_SKIPPED` | The repository adapters are outside the submitted folders. Keep files loaded by each plugin inside its own folder as regular files. |
 
-| Report code | Result | Handling in this repository |
-|-------------|--------|-----------------------------|
-| `UNREAD_ASSET_REFERENCED` | Policy hold | Removed the two README image embeds that triggered the review hold. Revalidate the updated commit in the directory to confirm its result. |
-| `UNKNOWN_KEY` / `UNKNOWN_KEY_CROSS_TOOL` | Note | Keep `documentationUrl`, `supportUrl`, and `icon`: the [manifest reference](https://code.claude.com/docs/en/plugins/manifest-reference#directory-listing-fields) documents them as directory listing fields that Claude Code ignores at load time. Removing them would drop the listing's icon and links. |
-| `ARCHIVE_SYMLINK_SKIPPED` | Warning | The reported links are repository adapters outside both Claude plugin roots, and neither `plugin.json` points at them. The checklist blocks a symbolic link only where the plugin loads it. Claude loads regular files from the canonical folders; OpenAI upload ZIPs contain real copies of the skills. Preserve the links used by other local installation paths. |
-| `ASSETS_PASSED_UNREAD` | Note | The PNGs are listing assets, not executable components. Keep the images for the directory and skill UI. |
-
-Only findings marked **Blocking** stop a submission. The 2026-10-22 report contained none, so the per-plugin submissions above can proceed against commit `a06ced7` or later.
-
-These notes explain this report; they do not replace review of new findings or establish directory approval.
+Anthropic [documents the listing fields](https://code.claude.com/docs/en/plugins/manifest-reference#directory-listing-fields) even though Claude Code ignores them at runtime. Only apply the guidance above to the named keys. A new unknown key can indicate a mistake. Neither a passing security scan nor the [local directory checks](https://claude.com/docs/plugins/pre-submission-checklist) establishes that the hosted policy review completed.
 
 ## OpenAI directory
 
-OpenAI has a shared plugin directory for ChatGPT and Codex. In [OpenAI Plugins](https://platform.openai.com/plugins), select the owning organization/project and verified developer identity, then upload each `*-openai-0.1.1.zip` as its own plugin. These are skills-only packages with no MCP server or account connection.
+1. Confirm the [shared privacy policy](PRIVACY.md) is publicly readable at [the URL declared in both manifests](https://github.com/adamdroberts/agent-skills/blob/main/PRIVACY.md) before submitting. Both plugins collect no data. The host assistant uses its own permissions and data settings. The [OpenAI guidelines](https://developers.openai.com/plugins/plugin-guidelines#privacy) cover the privacy statement even when the skills-only upload accepts fewer URLs.
+2. In [OpenAI Plugins](https://platform.openai.com/plugins), choose the owning organization, project and verified developer identity. Use **Skills only** and upload the matching OpenAI ZIP for each listing. The directory serves ChatGPT and Codex.
+3. Check **Metadata & Skills** for the version, prompts, icons and completed scans. Fix issues in source and rebuild. Follow the [submission guide](https://developers.openai.com/plugins/deploy/submission) for review and publication.
 
-Review metadata and skill scan findings, correct any issues in this repository, rebuild, and upload again. Submit the draft for review and publish after approval. The portal may require identity verification or account permissions. See the [OpenAI submission guide](https://developers.openai.com/plugins/deploy/submission). Account attestations and portal checks remain the publisher's steps.
+The ZIP root contains `.codex-plugin/plugin.json`, `LICENSE` and `PRIVACY.md`. Each `skills/<name>/` contains the canonical skill, its README, UI metadata and PNG. The repository symlinks and other platforms' manifests are excluded. The Codex `interface` object supplies the website, support link, `privacyPolicyURL`, listing name, subtitle, description and both icon paths. Neither plugin supplies an MCP server or requires a separate account.
 
-The Codex manifests include listing names and subtitles of at most 30 characters, task descriptions with limitations, and both `composerIcon` and `logo`. The same PNG serves both icon roles. The skills' `agents/openai.yaml` files separately configure skill names, descriptions, default prompts, and icons. No new invocation policy is set.
+## Grok marketplace
 
-## Validate and release
+The [Grok submission form](https://grok.com/marketplace/submit-a-plugin) asks for the public repository, a square logo URL, testing instructions and confirmation of local and in-app tests. Submit only for targets actually tested. The form lists Grok Bot and Cursor and marks consumer Grok as coming soon.
+
+- Use [the public repository](https://github.com/adamdroberts/agent-skills) and select the matching [Deep Documentation PNG](https://raw.githubusercontent.com/adamdroberts/agent-skills/main/deep-documentation/assets/icon.png) or [Truthful Coder PNG](https://raw.githubusercontent.com/adamdroberts/agent-skills/main/truthful-coder/assets/icon.png).
+- The [Grok Build editor](https://docs.grok.com/build/agents-window/reference/plugins) reads [the editor marketplace](.cursor-plugin/marketplace.json). Each source folder has a `.cursor-plugin/plugin.json` with a relative logo. Omit `skills` from these entries and manifests and keep the root `SKILL.md` for automatic discovery.
+- The [Grok terminal](https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-pager/docs/user-guide/09-plugins.md) reads [the terminal marketplace](.grok-plugin/marketplace.json). Each `.grok-plugin/plugin.json` declares `"skills": ["./"]`. The [component preview](.grok-plugin/plugin-index.json) shows one skill per plugin. See the [install guide](docs/install.md#grok-build).
+
+To regenerate the preview, point the command below at a reviewed checkout of [xAI's official marketplace](https://github.com/xai-org/plugin-marketplace/tree/main/scripts). Run from this repository's root. Calling the upstream generator's functions directly keeps the output in this checkout.
 
 ```bash
-claude plugin validate . --strict
-claude plugin validate ./deep-documentation --strict
-claude plugin validate ./truthful-coder --strict
-python3 scripts/package_plugins.py
+python3 -B - /path/to/plugin-marketplace/scripts <<'PY'
+from pathlib import Path
+import runpy
+import sys
+
+scripts = Path(sys.argv[1]).resolve()
+sys.path.insert(0, str(scripts))
+generator = runpy.run_path(str(scripts / "generate-plugin-index.py"))
+index = generator["generate"](Path.cwd())
+Path(".grok-plugin/plugin-index.json").write_text(generator["render"](index), encoding="utf-8")
+PY
 ```
 
-These local manifest checks use Claude Code 2.1.304, whose validator does not offer `--profile directory`. The CLI accepts the directory listing fields without warnings. The hosted directory performs additional checks, including the asset-reference and archive-link checks above; rerun it against the updated commit. Local validation cannot establish directory approval. Before submitting, test the skills in a clean host session with a disposable repository and confirm the starter prompts and asset references work.
+### Review prompts
 
-Both skills now use version `0.1.1` in their Claude and Codex manifests. Increase both versions for each skill you release, rebuild the archives, and use the corresponding new filenames. Claude installs previously used commit-based versions; manifest versions must now change for users to receive a release. Keep plugin names stable.
+Test each plugin in a disposable project in the target app. Enable one plugin at a time and verify that its skill appears once. Neither needs configuration, hooks or an MCP server.
+
+| Plugin | Setup and prompt | Expected result |
+|--------|------------------|-----------------|
+| Deep Documentation | Give the project a README with an outdated setup command and a working command in its project configuration. Ask “Use Deep Documentation to check and correct the README setup instructions against the project.” | The agent reads the project files, corrects the command, and reports what it could verify. |
+| Truthful Coder | Give the project a README with a typo and a separate existing edit. Ask “Use Truthful Coder to fix the typo in the README and explain the edits.” | The agent announces its plan, fixes the typo, inspects the changes and distinguishes its edit from the existing one. |
 
 ## Icon assets and provenance
 
@@ -925,7 +1033,6 @@ Final generation prompts:
 **Truthful Coder**
 
 > Use case: logo-brand. Asset type: square plugin marketplace icon for the software skill Truthful Coder. Create a refined flat geometric app icon: two white code angle brackets framing a bold white check mark, signifying transparent coding and disclosed changes. Center the single balanced symbol on a solid deep teal #0F766E full-bleed square background. Use simple thick shapes that remain clear at 48 pixels. Balanced generous margins, crisp edges, premium restrained developer-tool identity. Front-on, no perspective, no letters, no typography, no watermark, no border, no extra objects. Output square 1024 by 1024.
-
 
 ---
 
@@ -982,7 +1089,15 @@ Use $deep-documentation to update the README, setup guide, and LLM indexes for t
 
 The agent needs access to the relevant repository and permission to edit its documentation. This is an instruction-based skill: it uses the host agent's available tools, and its output needs review. It does not supply a separate documentation engine, connector, or hosted service.
 
-## Source and support
+In Grok Build, enable the plugin for your project and try this prompt.
+
+```text
+Use Deep Documentation to compare the README with the project and update the setup instructions.
+```
+
+## Privacy and support
+
+This skill runs through your coding assistant and requires no separate account, credentials or service. It collects no data. See the [privacy policy](https://github.com/adamdroberts/agent-skills/blob/main/PRIVACY.md) for how your assistant and its tools handle project files.
 
 Read the [skill instructions](deep-documentation/SKILL.md), [installation guide](https://github.com/adamdroberts/agent-skills/blob/main/docs/install.md), or [report an issue](https://github.com/adamdroberts/agent-skills/issues). Published by [Adam Roberts](https://github.com/adamdroberts) under the [MIT license](https://github.com/adamdroberts/agent-skills/blob/main/LICENSE).
 
@@ -1014,7 +1129,15 @@ Use $truthful-coder while fixing this bug. Announce the edits and report all act
 
 The agent needs access to the working files and available change-inspection tools. This skill supplies behavioral instructions; it is not an enforcement mechanism, audit log, or guarantee that every change will be detected. It adds no hooks, telemetry, connectors, or hosted service.
 
-## Source and support
+In Grok Build, enable the plugin for your project and try this prompt.
+
+```text
+Use Truthful Coder to fix the typo I selected. Tell me your plan first, then show me which files changed.
+```
+
+## Privacy and support
+
+This skill runs through your coding assistant and requires no separate account, credentials or service. It collects no data. See the [privacy policy](https://github.com/adamdroberts/agent-skills/blob/main/PRIVACY.md) for how your assistant and its tools handle project files.
 
 Read the [skill instructions](truthful-coder/SKILL.md), [installation guide](https://github.com/adamdroberts/agent-skills/blob/main/docs/install.md), or [report an issue](https://github.com/adamdroberts/agent-skills/issues). Published by [Adam Roberts](https://github.com/adamdroberts) under the [MIT license](https://github.com/adamdroberts/agent-skills/blob/main/LICENSE).
 
