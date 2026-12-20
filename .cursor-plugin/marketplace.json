@@ -6,11 +6,13 @@
   "plugins": [
     {
       "name": "deep-documentation",
-      "source": "deep-documentation"
+      "source": "deep-documentation",
+      "logo": "assets/icon.png"
     },
     {
       "name": "truthful-coder",
-      "source": "truthful-coder"
+      "source": "truthful-coder",
+      "logo": "assets/icon.png"
     }
   ]
 }

@@ -34,7 +34,7 @@ Google Antigravity and Meta Muse Code use the existing `.agents/skills/` project
 - [.claude/README.md](.claude/README.md) — Claude Code-specific notes.
 - [.codex/config.example.toml](.codex/config.example.toml), [.gemini/settings.example.json](.gemini/settings.example.json) — example per-agent configs.
 - [deep-documentation/README.md](deep-documentation/README.md), [truthful-coder/README.md](truthful-coder/README.md) — plugin listing descriptions and usage.
-- [deep-documentation/agents/openai.yaml](deep-documentation/agents/openai.yaml), [truthful-coder/agents/openai.yaml](truthful-coder/agents/openai.yaml) — skill UI metadata and canonical icon references.
+- [deep-documentation/agents/openai.yaml](deep-documentation/agents/openai.yaml), [truthful-coder/agents/openai.yaml](truthful-coder/agents/openai.yaml) — skill UI metadata. The OpenAI ZIP builder adds the icon paths.
 - [scripts/package_plugins.py](scripts/package_plugins.py) — builds self-contained Claude and OpenAI ZIPs under ignored `dist/`.
 
 ## Full bundle

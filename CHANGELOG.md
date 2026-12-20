@@ -4,6 +4,11 @@ Append-only history of this repository. Entries are grouped by date.
 
 ## 2026-12-20
 
+### Fixed Claude directory image references in both plugins 0.1.3
+
+- Preserved both original PNGs and left the Claude manifest as the only file in each plugin folder that references the icon. Moved Grok editor logos to the repository catalog and added the OpenAI skill icon paths during ZIP creation.
+- Added a check for extra media and references across the full submitted folder. Verified that each previous reference triggers the check, that both updated plugin folders and Claude ZIPs pass strict local validation, and that the OpenAI ZIPs retain both icon fields. Hosted review remains pending.
+
 ### Prepared Deep Documentation and Truthful Coder 0.1.2
 
 - Added the [no-data policy](PRIVACY.md) to both OpenAI packages and linked it from the listings. Updated subtitles and prompts to describe the tasks each skill guides.

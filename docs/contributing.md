@@ -102,7 +102,7 @@ Append the plugin to [`.agents/plugins/marketplace.json`](../.agents/plugins/mar
 Add the skill to both Grok catalogs. Follow the existing manifests for names, descriptions, publisher information and release version.
 
 - In [the terminal catalog](../.grok-plugin/marketplace.json), use `"./my-skill"` as the local source. Set `"skills": ["./"]` in `my-skill/.grok-plugin/plugin.json` and [regenerate the preview](publishing.md#grok-marketplace).
-- In [the editor catalog](../.cursor-plugin/marketplace.json), set `"source": "my-skill"`. In `my-skill/.cursor-plugin/plugin.json`, set `"logo": "assets/icon.png"`. Omit the `skills` field in the editor manifest and catalog entry so the editor discovers the root skill.
+- In [the editor catalog](../.cursor-plugin/marketplace.json), set `"source": "my-skill"` and `"logo": "assets/icon.png"` on the same entry. Leave `logo` out of `my-skill/.cursor-plugin/plugin.json` to keep image references outside the Claude submission. Omit the `skills` field in the editor manifest and catalog entry so the editor discovers the root skill.
 
 ### Gemini CLI wrapper
 
@@ -183,7 +183,7 @@ claude plugin validate .
 
 Resolve any errors before continuing.
 
-For a public directory listing, add a plugin-local `README.md` with usage and limitations, an icon under `assets/`, and `agents/openai.yaml` for skill UI metadata. Keep Codex listing names and subtitles within 30 characters and use the same release version across all four plugin manifests. Check that the [privacy policy](../PRIVACY.md) covers the new skill and update it to reflect actual data handling before linking it. Add the new skill name to `SKILLS` in `scripts/package_plugins.py`, then follow [publishing.md](publishing.md) to validate and build upload archives. Put Claude directory-only fields such as `icon` in the plugin manifest, not the marketplace entry.
+For a public directory listing, add a plugin-local `README.md` with usage and limitations, a single `assets/icon.png`, and `agents/openai.yaml` for skill UI metadata. Start the YAML with `interface:` and leave out `icon_small` and `icon_large`. The packager adds them to the OpenAI ZIP. Only the Claude manifest's `icon` field may mention the image in the plugin folder. Keep Codex listing names and subtitles within 30 characters and use the same release version across all four plugin manifests. Check that the [privacy policy](../PRIVACY.md) covers the new skill and update it to reflect actual data handling before linking it. Add the new skill name to `SKILLS` in `scripts/package_plugins.py`, then follow [publishing.md](publishing.md) to validate and build upload archives. Put Claude directory-only fields such as `icon` in the plugin manifest, not the marketplace entry.
 
 ### Test locally
 

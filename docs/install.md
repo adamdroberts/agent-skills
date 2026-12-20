@@ -29,7 +29,7 @@ Manifests:
 
 Each plugin manifest sets `"skills": ["./"]` so the `SKILL.md` at the plugin root is loaded directly. The `name` field in the SKILL.md frontmatter determines the invocation name.
 
-Both Claude manifests specify version `0.1.2`. Maintainers must increment the version with each release so installed plugins receive the update. See [publishing.md](publishing.md) for release packaging and directory submissions.
+Both Claude manifests specify version `0.1.3`. Maintainers must increment the version with each release so installed plugins receive the update. See [publishing.md](publishing.md) for release packaging and directory submissions.
 
 ## Claude Code — project skills
 

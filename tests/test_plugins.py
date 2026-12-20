@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 from zipfile import ZipFile
 
-from scripts.package_plugins import ROOT, SKILLS, build
+from scripts.package_plugins import ROOT, SKILLS, build, check_claude_assets
 
 
 def read_json(path):
@@ -39,6 +39,8 @@ class PluginTests(unittest.TestCase):
                     self.assertIn(f"\nname: {name}\n", (path / "SKILL.md").read_text())
                     if catalog == ".cursor-plugin":
                         self.assertNotIn("skills", entry)
+                        self.assertEqual(entry["logo"], "assets/icon.png")
+                        self.assertTrue((path / entry["logo"]).is_file())
 
     def test_grok_discovery(self):
         index = read_json(".grok-plugin/plugin-index.json")["plugins"]
@@ -54,8 +56,25 @@ class PluginTests(unittest.TestCase):
                 # The editor discovers a root SKILL.md only without these overrides.
                 self.assertNotIn("skills", editor)
                 self.assertFalse((ROOT / name / "skills").exists())
-                self.assertEqual(editor["logo"], "assets/icon.png")
-                self.assertTrue((ROOT / name / editor["logo"]).is_file())
+                self.assertNotIn("logo", editor)
+
+    def test_claude_rejects_other_media_and_duplicate_references(self):
+        # The hosted directory scans the Git folder, including files omitted from ZIPs.
+        manifest = {"icon": "./assets/icon.png"}
+        files = {"assets/icon.png": b"image", ".claude-plugin/plugin.json": json.dumps(manifest).encode()}
+        check_claude_assets("example", files, manifest)
+        for path, content in [
+            ("agents/openai.yaml", b"  icon_small: ./assets/icon.png"),
+            (".cursor-plugin/plugin.json", b'{"logo": "assets/icon.png"}'),
+            ("SKILL.md", b"See icon.png"),
+            ("README.md", b"![Example](images/preview.JPG)"),
+            ("assets/other.png", b"extra image"),
+            ("assets/type.woff2", b"extra font"),
+        ]:
+            with self.subTest(path=path), self.assertRaisesRegex(ValueError, "image or font|Image or font"):
+                check_claude_assets("example", {**files, path: content}, manifest)
+        with self.assertRaisesRegex(ValueError, "Image or font reference"):
+            check_claude_assets("example", files, {**manifest, "description": "See icon.png"})
 
     def test_archives_are_self_contained(self):
         for name in SKILLS:
@@ -73,11 +92,24 @@ class PluginTests(unittest.TestCase):
                     manifests = [p for p in bundle.namelist() if p.endswith("/plugin.json")]
                     self.assertEqual(manifests, [manifest])
                     self.assertEqual(bundle.read("LICENSE"), (ROOT / "LICENSE").read_bytes())
-                    for file in ("SKILL.md", "README.md", "assets/icon.png", "agents/openai.yaml"):
+                    for file in ("SKILL.md", "README.md", "assets/icon.png"):
                         self.assertEqual(bundle.read(prefix + file), (ROOT / name / file).read_bytes())
+                    ui = bundle.read(prefix + "agents/openai.yaml").decode()
+                    base_ui = (ROOT / name / "agents/openai.yaml").read_text()
+                    if platform == "openai":
+                        for key in ("icon_small", "icon_large"):
+                            line = f'  {key}: "./assets/icon.png"\n'
+                            self.assertEqual(ui.count(line), 1)
+                            ui = ui.replace(line, "")
+                    self.assertEqual(ui, base_ui)
                     if platform == "claude":
                         self.assertEqual(json.loads(bundle.read(manifest)), claude)
                         self.assertEqual(claude["skills"], ["./"])
+                        self.assertEqual(claude["icon"], "./assets/icon.png")
+                        for path in bundle.namelist():
+                            if path != "assets/icon.png":
+                                expected = 1 if path == manifest else 0
+                                self.assertEqual(bundle.read(path).count(b"icon.png"), expected, path)
                     else:
                         self.assertEqual(bundle.read("PRIVACY.md"), (ROOT / "PRIVACY.md").read_bytes())
                         self.assertEqual(json.loads(bundle.read(manifest)),

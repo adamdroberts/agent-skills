@@ -168,11 +168,11 @@ Codex plugin metadata is separate because Codex uses a different manifest shape.
 
 ## Versioning
 
-Each plugin uses version `0.1.2` across Claude, Codex and the two Grok formats. Increment all four manifests for a skill when releasing changed skill content, metadata or assets. Regenerate [Grok's component index](publishing.md#grok-marketplace) with the new version. The Claude marketplace catalog omits duplicate version fields so the per-plugin manifest remains authoritative. Earlier Claude releases omitted versions and used the git commit SHA; versioned releases require an explicit bump for users to receive updates.
+Each plugin uses version `0.1.3` across Claude, Codex and the two Grok formats. Increment all four manifests for a skill when releasing changed skill content, metadata or assets. Regenerate [Grok's component index](publishing.md#grok-marketplace) with the new version. The Claude marketplace catalog omits duplicate version fields so the per-plugin manifest remains authoritative. Earlier Claude releases omitted versions and used the git commit SHA; versioned releases require an explicit bump for users to receive updates.
 
 ## Directory upload packages
 
-Claude directory submissions point directly at the canonical skill folders, which contain regular files and their own README, manifest, and icon. Codex plugin and skill UI metadata reference the same canonical PNG image. The repository's existing Codex adapters continue to use symlinks during development.
+Claude directory submissions point directly at the canonical skill folders, which contain regular files and their own README, manifest, and icon. Only the Claude manifest names the PNG inside a submitted folder. The Grok editor catalog and Codex plugin manifests reference that image from outside the folder. The packager inserts the two skill icon paths into the OpenAI ZIP's copy of `agents/openai.yaml`. The repository's existing Codex adapters continue to use symlinks during development.
 
 `scripts/package_plugins.py` builds one Claude ZIP and one OpenAI ZIP per skill into ignored `dist/`. It reads the canonical files directly, embeds the repository license, and writes regular ZIP entries with stable timestamps and permissions. OpenAI archives include `PRIVACY.md`, the skill under `skills/<name>/` and the Codex manifest at `.codex-plugin/plugin.json`. Both ZIP formats omit the Grok manifests. Grok reads the repository directly. See [publishing.md](publishing.md).
 

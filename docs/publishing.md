@@ -18,8 +18,8 @@ The tests build temporary archives, compare packaged files with the original ski
 
 | Skill | OpenAI upload | Claude manual distribution |
 |-------|---------------|----------------------------|
-| Deep Documentation | `dist/deep-documentation-openai-0.1.2.zip` | `dist/deep-documentation-claude-0.1.2.zip` |
-| Truthful Coder | `dist/truthful-coder-openai-0.1.2.zip` | `dist/truthful-coder-claude-0.1.2.zip` |
+| Deep Documentation | `dist/deep-documentation-openai-0.1.3.zip` | `dist/deep-documentation-claude-0.1.3.zip` |
+| Truthful Coder | `dist/truthful-coder-openai-0.1.3.zip` | `dist/truthful-coder-claude-0.1.3.zip` |
 
 Keep the plugin names stable. For each release, increment the version for the affected skill in its Claude, Codex, Grok terminal and Grok editor manifests. Refresh the [Grok preview index](#grok-marketplace) and rebuild. The packager checks matching identities and versions. Only the target platform's manifest goes into each ZIP.
 
@@ -33,6 +33,14 @@ In the [Claude developer portal](https://claude.ai/directory/manage), open the e
 | `adamdroberts/agent-skills` | `truthful-coder` | Truthful Coder |
 
 Check the branch or tag and commit before reviewing the imported listing. Complete the data-handling and contact fields for the submitting account. The directory reads GitHub directly. The Claude ZIPs are for manual distribution. See [Submit your plugin](https://claude.com/docs/plugins/submit).
+
+### Image and font review
+
+For each new submission, keep only the existing `assets/icon.png` inside the plugin folder. The only reference to that file inside the folder belongs in `.claude-plugin/plugin.json` under `icon`. The directory checks the Git folder, including files for other tools. Filtering the ZIP alone leaves those references in the submission.
+
+The build checks the source folder before creating archives. It rejects extra image and font filenames and references in other text, including `agents/openai.yaml` and `.cursor-plugin/plugin.json`. The PNGs in 0.1.3 are byte-for-byte identical to 0.1.2.
+
+For updates to a live listing, the reported policy requires keeping the complete live image and font set unchanged or removing the whole set. Compare the assets with the live commit before releasing an update. If a change is necessary, review the [appeal procedure](https://claude.com/docs/plugins/submit#fix-a-failed-version) before replacing the refused version.
 
 ### Directory validation warnings
 
@@ -53,14 +61,14 @@ Anthropic [documents the listing fields](https://code.claude.com/docs/en/plugins
 2. In [OpenAI Plugins](https://platform.openai.com/plugins), choose the owning organization, project and verified developer identity. Use **Skills only** and upload the matching OpenAI ZIP for each listing. The directory serves ChatGPT and Codex.
 3. Check **Metadata & Skills** for the version, prompts, icons and completed scans. Fix issues in source and rebuild. Follow the [submission guide](https://developers.openai.com/plugins/deploy/submission) for review and publication.
 
-The ZIP root contains `.codex-plugin/plugin.json`, `LICENSE` and `PRIVACY.md`. Each `skills/<name>/` contains the canonical skill, its README, UI metadata and PNG. The repository symlinks and other platforms' manifests are excluded. The Codex `interface` object supplies the website, support link, `privacyPolicyURL`, listing name, subtitle, description and both icon paths. Neither plugin supplies an MCP server or requires a separate account.
+The ZIP root contains `.codex-plugin/plugin.json`, `LICENSE` and `PRIVACY.md`. Each `skills/<name>/` contains the canonical skill, its README, UI metadata and PNG. The builder adds `icon_small` and `icon_large` to the packaged copy of `agents/openai.yaml` using the Claude icon path. The source YAML omits these optional fields, so standalone repository skills may show a default icon. The Codex plugin listing retains both its icon paths. The repository symlinks and other platforms' manifests are excluded. The Codex `interface` object supplies the website, support link, `privacyPolicyURL`, listing name, subtitle, description and both icon paths. Neither plugin supplies an MCP server or requires a separate account.
 
 ## Grok marketplace
 
 The [Grok submission form](https://grok.com/marketplace/submit-a-plugin) asks for the public repository, a square logo URL, testing instructions and confirmation of local and in-app tests. Submit only for targets actually tested. The form lists Grok Bot and Cursor and marks consumer Grok as coming soon.
 
 - Use [the public repository](https://github.com/adamdroberts/agent-skills) and select the matching [Deep Documentation PNG](https://raw.githubusercontent.com/adamdroberts/agent-skills/main/deep-documentation/assets/icon.png) or [Truthful Coder PNG](https://raw.githubusercontent.com/adamdroberts/agent-skills/main/truthful-coder/assets/icon.png).
-- The [Grok Build editor](https://docs.grok.com/build/agents-window/reference/plugins) reads [the editor marketplace](../.cursor-plugin/marketplace.json). Each source folder has a `.cursor-plugin/plugin.json` with a relative logo. Omit `skills` from these entries and manifests and keep the root `SKILL.md` for automatic discovery.
+- The [Grok Build editor](https://docs.grok.com/build/agents-window/reference/plugins) reads [the editor marketplace](../.cursor-plugin/marketplace.json). Each catalog entry supplies the relative `logo` path for its source folder. Keep it out of the per-plugin `.cursor-plugin/plugin.json`. Omit `skills` from these entries and manifests and keep the root `SKILL.md` for automatic discovery.
 - The [Grok terminal](https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-pager/docs/user-guide/09-plugins.md) reads [the terminal marketplace](../.grok-plugin/marketplace.json). Each `.grok-plugin/plugin.json` declares `"skills": ["./"]`. The [component preview](../.grok-plugin/plugin-index.json) shows one skill per plugin. See the [install guide](install.md#grok-build).
 
 To regenerate the preview, point the command below at a reviewed checkout of [xAI's official marketplace](https://github.com/xai-org/plugin-marketplace/tree/main/scripts). Run from this repository's root. Calling the upstream generator's functions directly keeps the output in this checkout.
